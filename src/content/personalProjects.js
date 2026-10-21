@@ -171,6 +171,88 @@ export const personalProjects = [
     ]
   },
   {
+    id: 'cities-diorama',
+    title: 'Cities Diorama',
+    description:
+      'Miniature 3D dioramas of 13 world cities — Hanoi, Paris, Tokyo, New York and more — each framed like a collectible poster with the city’s live weather, local date and temperature.',
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'Three.js',
+      'React Three Fiber',
+      'Open-Meteo',
+      'Vite',
+      'Vitest',
+      'Vercel'
+    ],
+    keyFeatures: [
+      '13 hand-built city dioramas with landmarks, streets, water, traffic and people',
+      'Live local weather from Open-Meteo drives rain, snow and storm particles, light and fog',
+      'City-local time of day: dawn, day, dusk, night and dark, with lit windows and street lamps after sunset',
+      'Weather and time pins that are kept in the URL, so shared links show the same scene',
+      'Searchable city picker showing every city’s local time and current weather',
+      'Save a 1080 × 1350 PNG poster of the current view, or share the link'
+    ],
+    liveUrl: 'https://city-diorama.vercel.app/',
+    githubUrl: 'https://github.com/lnanhkhoa/city-diorama',
+    status: 'Live',
+    year: '2026',
+    overview: [
+      'Miniature 3D city dioramas in the browser. Each city is a procedural Three.js scene on a 20 × 20 display plinth — landmarks, streets, water, traffic and people — framed like a collectible poster with the city’s live weather, local date and temperature.',
+      'Thirteen cities ship today: Hanoi, Ho Chi Minh City, Paris, New York, Sydney, Rome, Kuala Lumpur, Tokyo, London, Dubai, Cairo, Rio de Janeiro and San Francisco. It is a static site with no backend; the only network call is the weather.'
+    ],
+    highlights: [
+      {
+        title: 'Thirteen cities, one kit',
+        body: 'Every city is its own lazily loaded scene module, built from a shared construction kit of primitives, buildings, towers, props and materials. The neighbouring cities are prefetched so switching with ← / → feels instant.'
+      },
+      {
+        title: 'Live weather',
+        body: 'Current conditions come from Open-Meteo with no API key. Rain, drizzle, storms and snow add particles, overcast skies soften the light, and when offline each city falls back to a typical condition marked “Typical”.'
+      },
+      {
+        title: 'Local time of day',
+        body: 'Lighting follows each city’s own clock — dawn, day, dusk, night and dark — and at night the windows and street lamps light up. A menu pins any weather or time for every city, and the choice is kept in the URL.'
+      },
+      {
+        title: 'Poster framing',
+        body: 'Each scene is framed like a travel poster: country, city name, weather icon, temperature and the local date. Save downloads a 1080 × 1350 PNG of the current view; Share uses the system share sheet or copies the link.'
+      },
+      {
+        title: 'City picker',
+        body: 'All cities opens a picker where each card shows the local time and current weather. Type to filter by city, country or initials (“kl”, “sf”), move with the arrow keys and press Enter to open.'
+      },
+      {
+        title: 'Built to stay smooth',
+        body: 'Static meshes are merged per material after a city builds, keeping each one under 220 draw calls and 90k triangles (a test enforces both). An adaptive pixel ratio, ambient occlusion and temporal antialiasing keep it sharp at around 60 FPS.'
+      }
+    ],
+    stack: [
+      { layer: 'UI', items: ['React 19', 'TypeScript'] },
+      { layer: '3D', items: ['three.js', '@react-three/fiber', 'GTAO', 'temporal antialiasing'] },
+      { layer: 'Data', items: ['Open-Meteo'] },
+      { layer: 'Build', items: ['Vite', 'bun'] },
+      { layer: 'Quality', items: ['Vitest', 'tsc'] },
+      { layer: 'Assets', items: ['Hyper3D Rodin', 'gltf-transform', 'meshoptimizer'] },
+      { layer: 'Hosting', items: ['Vercel'] }
+    ],
+    sections: [
+      {
+        title: 'How the cities are built',
+        body: 'Geometry is built in code — no models or textures are downloaded. Organic forms that primitives cannot express, such as statues, animals and terrain, are generated offline with Hyper3D Rodin and baked into the source as quantised, untextured meshes.'
+      }
+    ],
+    screenshots: [
+      { src: '/the-labs/cities-diorama/hanoi-day.jpg', caption: 'Hanoi on a clear day: Hoan Kiem Lake, Long Bien Bridge and the old quarter' },
+      { src: '/the-labs/cities-diorama/tokyo-night.jpg', caption: 'Tokyo at night, with lit windows and neon signs' },
+      { src: '/the-labs/cities-diorama/paris-dusk.jpg', caption: 'Paris at dusk' },
+      { src: '/the-labs/cities-diorama/london-rain.jpg', caption: 'London in the rain' },
+      { src: '/the-labs/cities-diorama/new-york-snow.jpg', caption: 'New York in the snow' },
+      { src: '/the-labs/cities-diorama/sydney-dawn.jpg', caption: 'Sydney at dawn' },
+      { src: '/the-labs/cities-diorama/city-picker.jpg', caption: 'The city picker, with each city’s local time and weather' }
+    ]
+  },
+  {
     id: 'nha-xe-phat-dat',
     title: 'Nhà Xe Phát Đạt',
     description:
