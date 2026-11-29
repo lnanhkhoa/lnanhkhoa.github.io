@@ -1,27 +1,97 @@
 # Khoa Le — Portfolio ("KhoaOS")
 
-macOS-style portfolio: left sidebar, glass app window, and a live Three.js diorama as the desktop wallpaper.
-React 19 + Vite + TypeScript, managed with Bun.
+**Live:** https://lnanhkhoa.github.io/
+
+A macOS-style portfolio: menu bar, sidebar, glass app window, and a live, explorable Three.js room as the desktop wallpaper.
+
+![KhoaOS desktop: sidebar and the 3D room](docs/screenshot.webp)
+
+**Stack:** React 19 · React Router 7 (hash routes) · TypeScript · Vite 6 · Three.js · Bun
+
+## Quick start
 
 ```sh
 bun install
-bun run dev        # http://localhost:4173 (also on LAN)
+bun run dev        # http://localhost:4173 (also reachable on LAN)
+bun run typecheck  # tsc --noEmit
 bun run build      # typecheck + production build → dist/
 bun run preview    # serve dist/
-bun run deploy     # build, then push dist/ to the gh-pages branch
+bun run deploy     # build, then publish dist/ to the gh-pages branch
 ```
 
-Deploy: the project must be a git repo with an `origin` remote on GitHub. `bun run deploy` builds and publishes `dist/` (plus `.nojekyll`) to the `gh-pages` branch via the [`gh-pages`](https://github.com/tschaub/gh-pages) package. First time only: on GitHub, Settings → Pages → Source "Deploy from a branch", branch `gh-pages` / `(root)`. Hash routes and `base: "./"` make the build work at both `user.github.io` and `user.github.io/<repo>/`.
+## Deploy (GitHub Pages)
 
-- Content lives in `src/data.ts` (single source for every section).
-- Experience badges use official logos stored in `public/assets/companies/`: viAct from [viact.ai](https://www.viact.ai/), Groove from [groovetechnology.com](https://groovetechnology.com/), Gigacover from [gigacover.com](https://gigacover.com/), and Biti's from [bitis.com.vn](https://bitis.com.vn/) (header SVG). Freelancer uses a laptop/code icon, not a company logo.
-- Views: `src/views/`; shell (sidebar, menu bar, tab bar, ⌘K palette, diorama layer): `src/components/`.
-- Desktop menu bar: KhoaOS (about/CV), Go (sections), View (desktop and zoom/restore), Contact, and Search (the existing ⌘K / Ctrl+K palette). Menus support Tab, arrow keys, Escape, and outside-click dismissal; the sidebar profile links home. Mobile keeps its existing bottom navigation.
-- 3D scene: `src/three/diorama.js` (engine: camera, time of day, picking, render loop) builds the room from `src/three/dio/`: `kit.js` (palette, cached geometry/material helpers, canvas-text decals), `scene.js` (concrete platform, steel-framed glass walls, bookshelf, lab shelf, whiteboard, reading nook, front door) and `hero.js` (desk with two monitors, character, cat). Procedural, no model files; book spines, cards and the monitor screens are canvas textures. If WebGL is unavailable the app falls back to `public/assets/diorama-fallback.jpg` (a still of the same room; its label anchors are `FALLBACK` in `DioramaStage.tsx`).
-- Room controls: drag to orbit, wheel or pinch to zoom, or use the rotate/−/+/Reset toolbar. Focus the canvas for arrow-key rotation, +/− zoom and 0/Home reset. The camera stays in the open quadrant in front of the two glass walls; zoom is bounded, resize preserves the current view, and dragging/pinching never opens a section. Clicking the cat makes it hop. Window mode keeps the room non-interactive; the no-WebGL fallback retains station links without camera controls.
-- Rendering: pixel ratio is capped at 2 (1.5 on touch devices); idle motion (typing, floating cards, steam, cat) runs at 30 fps with shadow updates at the same rate. The static wallpaper renders on demand; hidden tabs, offscreen mobile scenes and `prefers-reduced-motion` park the loop. Time of day (dawn/day/dusk/night) follows the local clock.
-- Routes use the URL hash (`#/experience/groove`), so `dist/` deploys to GitHub Pages as-is (`base: "./"`).
-- Lab case studies live at `#/lab/:id` (`nobita`, `cities`, `theta`, `phatdat`), with internal links from the gallery, Overview and search. Content, feature lists and build notes live in `src/data.ts`; unknown project IDs return to the gallery.
-- Each Lab case study includes the challenge, implementation decisions, result, project status and source links. Screenshots are stored locally in `public/assets/lab/`: Nobita images come from its repository's `docs/screenshots/`; Cities, Theta and Phát Đạt images are captures of their public websites. Hero and gallery images use real screenshots. Theta is explicitly described as a front-end prototype, not a production authentication or streaming service.
-- Responsive UI: Experience/Work details and Contact stack at compact tablet widths; the technology filter remains available on mobile, and the skill matrix scrolls within its own labelled region. Search uses a native modal dialog for focus containment, Escape dismissal and focus restoration. Gallery hover preserves rounded corners; keyboard focus remains visible.
-- The previous landing-page version is kept at `public/archive/landing/`.
+The repo is `lnanhkhoa/lnanhkhoa.github.io`. Pages serves the **`gh-pages`** branch (root); `main` holds the source.
+
+```sh
+git add -A && git commit -m "…" && git push   # source → main
+bun run deploy                                 # build → gh-pages (adds .nojekyll)
+```
+
+`bun run deploy` uses the [`gh-pages`](https://github.com/tschaub/gh-pages) package. Hash routes (`#/work/…`) plus `base: "./"` in `vite.config.ts` mean no 404 fallback is needed, and the build also works under a project path (`user.github.io/<repo>/`).
+
+## Routes
+
+| Route | View |
+|---|---|
+| `#/overview` | Home (default; unknown routes land here) |
+| `#/desktop` | Window hidden, 3D room interactive (desktop only; mobile redirects to Overview) |
+| `#/experience/:id?` | Career timeline and company detail |
+| `#/work/:id?` | Featured work |
+| `#/lab/:id?` | Side projects: `nobita`, `cities`, `theta`, `phatdat` |
+| `#/skills` · `#/about` · `#/contact` | Single pages |
+
+## Project layout
+
+```text
+src/
+  App.tsx               routes, window chrome, desktop/window/zoom state
+  data.ts               all content: profile, companies, work, lab, skills
+  components/
+    Chrome.tsx          menu bar, sidebar, mobile tab bar
+    Palette.tsx         ⌘K / Ctrl+K search (native <dialog>)
+    DioramaStage.tsx    3D layer, station labels, controls, no-WebGL fallback
+  views/                Overview, Experience, Work, Pages (Lab, Skills, About, Contact)
+  lib/                  sections/nav config, icons, hooks, formatters
+  three/
+    diorama.js          engine: camera, orbit/zoom, time of day, picking, render loop
+    dio/kit.js          palette, cached geometry/material helpers, canvas-text decals
+    dio/scene.js        platform, glass walls, bookshelf, lab shelf, whiteboard, nook, door
+    dio/hero.js         desk with two monitors, character, cat
+  styles/app.css
+public/
+  assets/               images (avatar, company logos, lab screenshots, fallback still)
+  *.pdf                 resume (linked from data.ts as an absolute site URL)
+  archive/landing/      previous landing-page version
+```
+
+## Editing content
+
+Everything shown on the site comes from `src/data.ts`; the sidebar, ⌘K search and Overview read from it, and sidebar counts update on their own.
+
+- **Company logos:** `public/assets/companies/`. The official logos come from viact.ai, groovetechnology.com, gigacover.com and bitis.com.vn. Freelance work uses a code icon.
+- **Lab screenshots:** `public/assets/lab/`. The Nobita images come from its repo's `docs/screenshots/`. The Cities, Theta and Phát Đạt images are captures of their public sites. Theta is described as a front-end prototype only.
+- **Resume:** replace the PDF in `public/` and keep `profile.links.resume` pointing to its file name.
+
+## Interface
+
+- **Menu bar:** it has KhoaOS (about and CV), Go (sections), View (show desktop, zoom or restore), Contact, Search and a clock for HCMC. Menus work with Tab, the arrow keys, Escape and an outside click.
+- **Sidebar:** the Desktop entry opens the room. Below it are the sections, then links to GitHub, LinkedIn and the resume. Clicking the profile card switches between the desktop and the portfolio.
+- **Window:** the red and yellow buttons, or a click on the empty desktop, hide the window. The green button zooms it.
+- **Mobile:** there is a bottom tab bar instead of the sidebar and menu bar. Overview shows the room as an interactive card at the top.
+
+## 3D room
+
+- **Procedural:** the room is built in code, with no model files. Book spines, cards and monitor screens are canvas textures.
+- **Stations:** six objects open sections: desk → Work, bookshelf → Experience, whiteboard → Skills, lab shelf → Lab, reading nook → About, front door → Contact. Clicking the cat makes it hop.
+- **Controls:**
+  - Drag to orbit; use the wheel or pinch to zoom.
+  - The toolbar has rotate, −, +, and Reset.
+  - With the canvas focused: arrow keys rotate, `+`/`−` zoom, `0` or `Home` resets.
+  - Dragging never opens a section. The camera stays in front of the two glass walls, and zoom is limited.
+- **Time of day:** dawn, day, dusk or night, based on the visitor's local clock.
+- **Performance:**
+  - The pixel ratio is capped at 2 (1.5 on touch devices). Idle animation and shadows update at 30 fps.
+  - The scene stops rendering when the tab is hidden, the room is off screen on mobile, or `prefers-reduced-motion` is set.
+  - `three` is split into its own chunk and loads lazily with the room.
+- **No WebGL:** the room falls back to `public/assets/diorama-fallback.jpg`. Its station links still work. The label positions are set by `FALLBACK` in `DioramaStage.tsx`.
