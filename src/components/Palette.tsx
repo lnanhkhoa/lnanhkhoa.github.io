@@ -11,7 +11,7 @@ const INDEX: Item[] = [
   ...companies.map((c) => ({ kind: "Company", label: c.name, hint: c.roles.map((r) => r.title).join(" · "), to: `/experience/${c.id}`, terms: c.roles.flatMap((r) => r.stack).join(" ") })),
   ...work.map((w) => ({ kind: "Work", label: w.name, hint: w.company, to: `/work/${w.id}`, terms: w.stack.join(" ") })),
   ...lab.map((p) => ({ kind: "Lab", label: p.name, hint: String(p.year), to: `/lab/${p.id}`, terms: p.stack.join(" ") })),
-  ...[...new Set(skills.flatMap((g) => g.items))].map((s) => ({ kind: "Skill", label: s, hint: "roles that used it", to: `/experience?tech=${encodeURIComponent(s.replace("ReactJS", "React"))}` })),
+  ...[...new Set(skills.flatMap((g) => g.items))].map((s) => ({ kind: "Skill", label: s, hint: "roles that used it", to: `/experience?tech=${encodeURIComponent(s)}` })),
 ];
 
 const Ctx = createContext<() => void>(() => {});

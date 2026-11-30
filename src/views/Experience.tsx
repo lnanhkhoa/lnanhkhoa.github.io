@@ -1,5 +1,5 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { companies } from "../data";
+import { companies, work } from "../data";
 import { dur, fmt, stackHas } from "../lib/format";
 import { Icon } from "../lib/icons";
 import { Chips, Head } from "./shared";
@@ -22,11 +22,12 @@ export default function Experience() {
   const [params, setParams] = useSearchParams();
   const tech = params.get("tech") ?? "";
   const sel = companies.find((c) => c.id === id) ?? companies[0];
+  const projects = work.filter((w) => w.company === sel.name);
   const qs = tech ? `?tech=${encodeURIComponent(tech)}` : "";
 
   return (
     <>
-      <Head title="Experience" sub="7+ years · back-end architecture and team leadership"
+      <Head title="Experience" sub="8+ years · full-stack engineering, API design and team leadership"
         right={
           <label className="search">
             <Icon name="search" />
@@ -60,6 +61,19 @@ export default function Experience() {
               <Chips items={r.stack} hot={(s) => stackHas([s], tech)} />
             </div>
           ))}
+          {projects.length > 0 && (
+            <div className="role">
+              <h4>Projects <span>· featured work</span></h4>
+              <ul className="dots">
+                {projects.map((w) => (
+                  <li key={w.id}>
+                    <Link to={`/work/${w.id}`}>{w.name}</Link> — {w.role}{w.team && ` · ${w.team}`}
+                    <div className="proj-sub">{w.summary}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </>

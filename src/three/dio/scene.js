@@ -295,7 +295,7 @@ export function buildRoom(k, root) {
       x.fillStyle = '#f6f5f1'; rr(x, 0, 0, W, H, 3); x.fill();
       txt(x, 'SKILLS & STACK', 16, 24, { s: 15, a: 'left' });
       x.strokeStyle = css(C.rust); x.lineWidth = 2.4; x.lineCap = 'round'; x.beginPath(); x.moveTo(16, 37); x.lineTo(138, 37); x.stroke();
-      txt(x, '7+ yrs', W - 18, 24, { s: 11, a: 'right', c: '#6f6c66' });
+      txt(x, '8+ yrs', W - 18, 24, { s: 11, a: 'right', c: '#6f6c66' });
       boltPath(x, W - 72, 24, 6.5); x.fillStyle = css(C.ochre); x.fill();
       cols.forEach(([name, c], i) => {
         x.fillStyle = css(c); x.globalAlpha = 0.15; rr(x, colX[i] - 44, 50, 88, 140, 5); x.fill(); x.globalAlpha = 1;

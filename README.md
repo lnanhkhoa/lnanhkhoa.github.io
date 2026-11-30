@@ -70,6 +70,7 @@ public/
 Everything shown on the site comes from `src/data.ts`; the sidebar, ⌘K search and Overview read from it, and sidebar counts update on their own.
 
 - **Company logos:** `public/assets/companies/`. The official logos come from viact.ai, groovetechnology.com, gigacover.com and bitis.com.vn. Freelance work uses a code icon.
+- **Project logos:** `public/assets/projects/`, set per project as `logo` in `work`. They come from each product's site (GHome HR favicon, MarketBase+ mark, viAct and Gigacover icons) and Moorr's App Store icon; set `logoBleed` for full-bleed app icons. Biti's Loyalty reuses the Biti's company logo.
 - **Lab screenshots:** `public/assets/lab/`. The Nobita images come from its repo's `docs/screenshots/`. The Cities, Theta and Phát Đạt images are captures of their public sites. Theta is described as a front-end prototype only.
 - **Resume:** replace the PDF in `public/` and keep `profile.links.resume` pointing to its file name.
 

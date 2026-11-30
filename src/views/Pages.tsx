@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { companies, core, coreUsage, lab, profile, skills } from "../data";
+import { companies, core, lab, profile, skills, stackUsage } from "../data";
 import { usedAt } from "../lib/format";
 import { Icon } from "../lib/icons";
 import { ext } from "../lib/sections";
@@ -136,7 +136,7 @@ export function Lab() {
 export function Skills() {
   return (
     <>
-      <Head title="Skills & technologies" sub="The stack I reach for when building production systems. Highlighted = core stack, used daily." />
+      <Head title="Skills & technologies" sub="The stack I reach for when building production systems. Highlighted = core stack." />
       <div className="sgrid">
         {skills.map((g) => (
           <div key={g.group} className="card">
@@ -144,19 +144,19 @@ export function Skills() {
             <div className="chips">
               {g.items.map((s) => (
                 <Link key={s} className={`chip${core.includes(s) ? " core" : ""}`}
-                  to={`/experience?tech=${encodeURIComponent(s.replace("ReactJS", "React").replace("JS", ""))}`}>{s}</Link>
+                  to={`/experience?tech=${encodeURIComponent(s.replace("JS", ""))}`}>{s}</Link>
               ))}
             </div>
           </div>
         ))}
       </div>
       <div className="card">
-        <h3>Where I've used the core stack <small>· from each company's stack</small></h3>
-        <div className="matrix-scroll" role="region" aria-label="Core stack usage by company — scroll to see all columns" tabIndex={0}>
+        <h3>Where I've used my stack <small>· from each company's stack</small></h3>
+        <div className="matrix-scroll" role="region" aria-label="Stack usage by company — scroll to see all columns" tabIndex={0}>
         <table className="matrix">
           <thead><tr><th scope="col">Stack</th>{companies.map((c) => <th scope="col" key={c.id}>{c.name.split(" ")[0]}</th>)}</tr></thead>
           <tbody>
-            {coreUsage.map((u) => {
+            {stackUsage.map((u) => {
               const set = new Set(usedAt(u.match).map((c) => c.id));
               return (
                 <tr key={u.name}>
@@ -179,12 +179,12 @@ export function About() {
     <>
       <Head title="About me" sub={profile.location} />
       <div className="about">
-        <div className="portrait card" style={{ padding: 0 }}><img src="assets/hero.jpg" alt="Illustrated portrait of Khoa" /></div>
+        <div className="portrait card" style={{ padding: 0 }}><img src="assets/portrait-about.webp" alt="Illustrated portrait of Khoa" /></div>
         <div className="card">
-          <div className="lead">Back-end first, where reliability and performance matter.</div>
+          <div className="lead">Full-stack engineering, technical leadership and delivery ownership.</div>
           {profile.about.map((p) => <p key={p}>{p}</p>)}
           <dl className="facts">
-            <div className="fact"><dt>Experience</dt><dd>7+ years · since Nov 2018</dd></div>
+            <div className="fact"><dt>Experience</dt><dd>8+ years · since Nov 2018</dd></div>
             <div className="fact"><dt>Based in</dt><dd>{profile.location}</dd></div>
             <div className="fact"><dt>Languages</dt><dd>{profile.languages}</dd></div>
             <div className="fact"><dt>Status</dt><dd>Open to new opportunities</dd></div>
@@ -209,7 +209,7 @@ export function Contact() {
       <div className="contact">
         <div className="card">
           <div className="big">Let's build <em>something good.</em></div>
-          <p style={{ color: "var(--muted)", marginTop: 10 }}>Currently building at viAct — happy to talk about the right role.</p>
+          <p style={{ color: "var(--muted)", marginTop: 10 }}>Most recently at viAct — happy to talk about the right role.</p>
           <button className="mail" onClick={copy}><span className="mail-address">{profile.email}</span><span className="copy" role="status" aria-live="polite">{copied ? "Copied!" : "Copy email"}</span></button>
           <dl className="cinfo">
             <div><dt>Phone</dt><dd><a href={profile.phoneHref}>{profile.phone}</a></dd></div>

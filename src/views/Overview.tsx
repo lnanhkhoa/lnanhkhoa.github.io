@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { companies, coreUsage, lab, profile, stats } from "../data";
+import { companies, lab, profile, stackUsage, stats } from "../data";
 import { NOW, fmt, greeting, usedAt, ym } from "../lib/format";
 import { Icon, type IconName } from "../lib/icons";
 import { ext } from "../lib/sections";
@@ -18,7 +18,7 @@ function Gantt() {
   return (
     <div className="gantt-scroll" ref={scroller}>
       <div className="gantt">
-        {[...companies].reverse().map((c) => {
+        {companies.map((c) => {
           // one continuous bar per company; a promotion only splits it into segments
           const roles = [...c.roles].reverse();
           const start = ym(roles[0].from), end = roles[roles.length - 1].to ? ym(roles[roles.length - 1].to!) : to;
@@ -30,7 +30,7 @@ function Gantt() {
                   style={{ left: `${pct(start)}%`, width: `calc(${pct(end) - pct(start)}% - 3px)`, background: c.color }}>
                   {roles.map((r, i) => {
                     const a = i ? ym(r.from) : start, b = i < roles.length - 1 ? ym(roles[i + 1].from) : end;
-                    const short = r.title.replace("Senior Full-Stack Developer", "Senior FS").replace("Technical Lead", "Tech Lead").replace(" Developer", "");
+                    const short = r.title.replace("Senior Full Stack Developer", "Senior FS").replace("Technical Lead", "Tech Lead").replace(" Developer", "");
                     return (
                       <div key={r.title} className={i ? "g-seg promo" : "g-seg"} title={`${c.name} · ${r.title}`} style={{ flexGrow: b - a }}>
                         {b - a >= 1.3 ? (i ? `↑ ${short}` : short) : ""}
@@ -50,7 +50,7 @@ function Gantt() {
 }
 
 export default function Overview({ mobile }: { mobile: boolean }) {
-  const cur = companies[0];
+  const latest = companies[0];
   return (
     <>
       {mobile && (
@@ -63,7 +63,8 @@ export default function Overview({ mobile }: { mobile: boolean }) {
           <DioramaStage mode="card" interactive insetLeft={0} />
         </>
       )}
-      <Head title={`${greeting()} 👋 I'm Khoa.`} sub={profile.tagline} />
+      <Head title={`${greeting()} 👋 I'm Khoa.`} sub={profile.tagline}
+        icon={mobile ? undefined : <Link to="/about" title="About me" aria-label="About me"><img src="assets/portrait-about.webp" alt="" /></Link>} />
       {mobile && (
         <div className="m-quick">
           <Link to="/about">About me</Link><Link to="/skills">Skills</Link><a href={profile.links.github} {...ext}>GitHub ↗</a>
@@ -85,9 +86,9 @@ export default function Overview({ mobile }: { mobile: boolean }) {
         </div>
         <div className="card now">
           <h3>● Now</h3>
-          <div className="big">{cur.roles[0].title} at {cur.name}</div>
-          <p>Building full-stack features for an AI-powered video analytics platform for workplace safety.</p>
-          <div className="chips"><span className="chip">Open to new roles</span><span className="chip">since {fmt(cur.from)}</span><span className="chip">Remote</span></div>
+          <div className="big">Open to new roles</div>
+          <p>Most recently {latest.roles[0].title} at {latest.name} ({fmt(latest.from)} – {fmt(latest.to)}) — full-stack features for an AI-powered video analytics platform: NestJS and React, AI chatbots on locally hosted models and Stripe payments.</p>
+          <div className="chips">{["Available now", ...profile.openTo].map((o) => <span key={o} className="chip">{o}</span>)}</div>
         </div>
       </div>
       <div className="row3">
@@ -106,7 +107,7 @@ export default function Overview({ mobile }: { mobile: boolean }) {
         <div className="card">
           <h3>Core stack <small>· used at N of {companies.length} companies</small><Link className="more" to="/skills">Skills →</Link></h3>
           <div className="bars">
-            {coreUsage.map((u) => {
+            {stackUsage.filter((u) => u.core).map((u) => {
               const n = usedAt(u.match).length;
               return (
                 <div key={u.name} className="bar">

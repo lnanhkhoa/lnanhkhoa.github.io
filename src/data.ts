@@ -1,17 +1,15 @@
-// Single source of portfolio content (from lnanhkhoa.github.io, Nov 2026).
+// Single source of portfolio content (from lenguyenanhkhoa-cv.pdf, Nov 2026).
 
 export const profile = {
   name: "Khoa Le",
-  role: "Senior Full-Stack Developer",
-  short: "Senior Full-Stack Dev",
-  tagline: "Back-end-first full-stack developer · Node.js, TypeScript, React",
-  lede: "Back-end-focused full-stack developer. 7 years building Node.js, TypeScript and React systems — from microservices and GraphQL APIs to the AWS infrastructure behind them.",
+  short: "Senior Full Stack Eng",
+  tagline: "Full stack engineer · TypeScript, Node.js, NestJS, React, GraphQL",
   about: [
-    "I'm a senior full-stack developer with a strong focus on the back-end. Over the past 7 years I've built production systems for HR, B2B SaaS and insurtech — the kind where reliability and performance matter.",
-    "My core stack is Node.js and TypeScript, mostly in microservice architectures — designing APIs, data models and background jobs. On the front-end, I use React to build intuitive interfaces on top of those systems.",
+    "I'm a senior full stack engineer. Over the past 8 years I've built production systems for AI video analytics, HR, B2B SaaS and insurtech — web and mobile applications, backend services and SaaS products where reliability and performance matter.",
+    "My core stack is TypeScript, Node.js, NestJS, React and GraphQL — microservices, asynchronous processing, relational databases and AWS deployments. I combine hands-on engineering with technical leadership, API design and delivery ownership, and I build AI features too: chatbots, RAG pipelines and locally hosted models.",
   ],
-  whatIDo: ["Back-end API Development", "Microservices Architecture", "Front-end Development", "Code Review & Mentoring"],
-  interests: ["System Architecture", "Open Source", "Building systems with AI"],
+  whatIDo: ["Back-end & API Design", "Microservices Architecture", "Front-end Development", "AI Chatbots & RAG", "Technical Leadership"],
+  interests: ["System Architecture", "Open Source", "AI & Agent Development"],
   email: "lnanhkhoa303@gmail.com",
   phone: "+84 39 996 4550",
   phoneHref: "tel:+84399964550",
@@ -27,8 +25,8 @@ export const profile = {
 };
 
 export const stats = [
-  { k: "Experience", v: "7+ yrs", sub: "since Nov 2018", icon: "hourglass", tint: "#e6efe0" },
-  { k: "Companies", v: "5", sub: "VN · SG · HK", icon: "building", tint: "#f6e3d8" },
+  { k: "Experience", v: "8+ yrs", sub: "since Nov 2018", icon: "hourglass", tint: "#e6efe0" },
+  { k: "Companies", v: "4", sub: "VN · SG · HK", icon: "building", tint: "#f6e3d8" },
   { k: "Projects", v: "10+", sub: "4 live side projects", icon: "rocket", tint: "#f8ecc9" },
   { k: "Team lead", v: "1.5+ yrs", sub: "Groove · team of 4–6", icon: "compass", tint: "#dcebe8" },
 ];
@@ -37,122 +35,135 @@ export const stats = [
 export const companies = [
   {
     id: "viact", name: "viAct", logo: "assets/companies/viact.webp", color: "#ecc46c",
-    blurb: "Hong Kong-based industrial AI company — computer-vision video analytics for workplace safety and EHS compliance.",
-    from: [2025, 12], to: null, place: "Remote · Ho Chi Minh City",
+    blurb: "Hong Kong-based industrial AI company building computer-vision video analytics for workplace safety and EHS compliance across construction, manufacturing and industrial sites.",
+    from: [2025, 11], to: [2026, 11], place: "Remote · Ho Chi Minh City",
     roles: [{
-      title: "Senior Full-Stack Developer", meta: "Senior IC · team of 6–8", from: [2025, 12], to: null,
+      title: "Senior Full Stack Developer", meta: "Senior IC · team of 6–8", from: [2025, 11], to: [2026, 11],
       points: [
-        "Shipping full-stack features end-to-end, from API to UI, for viAct's AI-powered video analytics platform",
-        "Collaborating with product and AI teams on scenario-based monitoring capabilities",
-        "Running code reviews and strengthening testing practices across the team",
+        "Developed full-stack features end-to-end — from NestJS backend APIs to React front-end interfaces — for viAct's AI-powered video analytics platform, partnering closely with product and AI teams on scenario-based safety monitoring",
+        "Built and maintained real-time video streaming and asynchronous messaging workflows using RTSP, MQTT and RabbitMQ to convert existing CCTV feeds into actionable safety alerts",
+        "Engineered AI chatbot interfaces and MCP (Model Context Protocol) integrations for AI tooling, enabling operators to query safety events and platform workflows in natural language",
+        "Integrated locally hosted open-weight LLMs with Ollama and vLLM to support private, on-premise and low-latency AI inference pipelines",
+        "Implemented end-to-end subscription and payment workflows with Stripe, covering checkout flows, billing states and webhook synchronization",
+        "Contributed to architecture reviews, code reviews and testing practices across a 6–8 engineer team to keep core platform releases reliable",
       ],
-      stack: ["Node.js", "TypeScript", "React", "Python", "PostgreSQL", "RabbitMQ", "MCP Tools", "Claude Code", "AWS", "Docker"],
+      stack: ["NestJS", "TypeScript", "React", "MongoDB", "PostgreSQL", "MySQL", "Prisma", "RabbitMQ", "MQTT", "RTSP", "MCP", "Ollama", "vLLM", "Stripe", "AWS", "Docker"],
     }],
   },
   {
     id: "groove", name: "Groove Technology", logo: "assets/companies/groove.svg", color: "#b7cbab",
-    blurb: "Vietnam-based software company building enterprise web and mobile products for overseas clients.",
-    from: [2022, 1], to: [2025, 5], place: "Remote · Ho Chi Minh City",
+    blurb: "Vietnam-based software engineering company building enterprise web, mobile and SaaS products for overseas clients.",
+    from: [2022, 1], to: [2025, 7], place: "Remote · Ho Chi Minh City",
     roles: [
       {
-        title: "Technical Lead", meta: "Senior Leadership · team of 4–6", from: [2023, 9], to: [2025, 5],
+        title: "Technical Lead", meta: "Leadership · team of 4–6", from: [2023, 9], to: [2025, 7],
         points: [
-          "Led the development of an internal HRM system from scratch, designing its microservices architecture",
-          "Defined and enforced coding standards and project structure across the team",
-          "Worked with the Product Owner to gather requirements, propose solutions and break features into delivery milestones",
-          "Managed database migration and CI/CD with GitHub Actions, deploying to AWS",
+          "Led a 4–6-person engineering team from 0 → 1 on Groove's internal HRM system — owning requirements refinement, technical architecture, API design, task breakdown, code reviews and delivery milestones with the PO",
+          "Architected NestJS GraphQL microservices with Apollo Federation and PostgreSQL to centralize employee profiles, onboarding/promotion/offboarding flows, leave management, recognition points and role-based access control",
+          "Built an AI-powered company policy Q&A chatbot using the OpenAI SDK and a custom RAG pipeline on PostgreSQL + pgvector for accurate semantic document retrieval",
+          "Implemented asynchronous background processing, email templates and multi-step approval notifications with BullMQ and Redis, along with field-level encryption for sensitive HR records",
+          "Managed database schema migrations and automated AWS CI/CD deployment pipelines with GitHub Actions to keep releases consistent and repeatable",
         ],
-        stack: ["NestJS", "GraphQL", "Vite", "PostgreSQL", "AWS", "GitHub Actions", "Docker", "BullMQ", "Redis"],
+        stack: ["NestJS", "TypeScript", "GraphQL", "Apollo Federation", "PostgreSQL", "pgvector", "OpenAI SDK", "RAG", "BullMQ", "Redis", "AWS", "GitHub Actions"],
       },
       {
-        title: "Senior Full-Stack Developer", meta: "Senior IC · team of 5–7", from: [2022, 1], to: [2023, 9],
+        title: "Senior Full Stack Developer", meta: "Senior IC · team of 5–7", from: [2022, 1], to: [2023, 9],
         points: [
-          "Worked closely with stakeholders to gather requirements",
-          "Defined and designed GraphQL APIs using KeystoneJS",
-          "Built the front-end codebase and implemented core features",
-          "Maintained code quality, improved API performance and handled long-running tasks",
+          "Designed GraphQL APIs with KeystoneJS and built React front-end features for MarketBase+, an Australian B2B sales intelligence SaaS platform with a Chrome extension overlaying contact data on LinkedIn",
+          "Delivered core product capabilities for B2B contact discovery, decision-making unit (DMU) mapping, technographic insights and one-click CRM exports while improving API performance and long-running background tasks",
+          "Worked across Prisma ORM, Elasticsearch, Docker and AWS in a cross-functional engineering team, and contributed to Moorr — coordinating web and mobile feature integration with an Australia-based backend team",
         ],
-        stack: ["KeystoneJS", "GraphQL", "React", "PostgreSQL", "TailwindCSS", "Docker"],
+        stack: ["KeystoneJS", "TypeScript", "GraphQL", "React", "Prisma", "Elasticsearch", "Stripe", "Docker", "AWS"],
       },
     ],
   },
   {
     id: "gigacover", name: "Gigacover", logo: "assets/companies/gigacover.png", color: "#dc8a62",
-    blurb: "Singapore-based insurtech startup providing embedded B2B2C insurance solutions.",
-    from: [2020, 11], to: [2021, 12], place: "On-site · Ho Chi Minh City",
+    blurb: "Singapore-based insurtech startup providing embedded B2B2C insurance solutions for gig-economy and platform workers across Southeast Asia.",
+    from: [2020, 10], to: [2021, 12], place: "On-site · Ho Chi Minh City",
     roles: [{
-      title: "Front-end Developer", meta: "Individual Contributor · team of 10", from: [2020, 11], to: [2021, 12],
+      title: "Front-end Developer", meta: "Individual Contributor · team of 10", from: [2020, 10], to: [2021, 12],
       points: [
-        "Worked in a Scrum team, translating business requirements into technical specifications in sprint planning",
-        "Developed mobile UI components from Figma designs, keeping design consistency and responsiveness",
-        "Contributed to both web and mobile platforms using React and React Native",
-        "Wrote and maintained unit tests to keep features stable",
+        "Collaborated in a 10-person Scrum team, translating product and insurance business requirements into clear technical specifications during sprint planning",
+        "Built reusable, responsive UI components from Figma designs across client-launchable digital insurance microsites covering underwriting, KYC, policy issuance and fulfillment",
+        "Developed and maintained customer-facing features across both web and mobile applications using React, React Native, Redux and TypeScript",
+        "Wrote and maintained unit tests and partnered closely with backend engineers on API contracts to keep purchase and policy management flows stable across releases",
       ],
-      stack: ["React Native", "ReactJS", "Redux", "Saga", "TypeScript"],
-    }],
-  },
-  {
-    id: "freelance", name: "Freelancer", logo: null, color: "#9cbfb7",
-    blurb: "Independent contractor developing real-time communication applications.",
-    from: [2020, 5], to: [2020, 10], place: "On-site · Ho Chi Minh City",
-    roles: [{
-      title: "Full-Stack Developer", meta: "Individual Contributor · team of 5", from: [2020, 5], to: [2020, 10],
-      points: [
-        "Worked closely with the client to gather requirements",
-        "Built a Slack-like real-time chat application with message threads and reactions",
-      ],
-      stack: ["ExpressJS", "PostgreSQL", "React Native", "Redux-Saga", "Pusher.js", "Socket.io"],
+      stack: ["React Native", "React", "Redux", "TypeScript", "Node.js", "ExpressJS", "NestJS", "PostgreSQL", "MySQL", "Stripe"],
     }],
   },
   {
     id: "bitis", name: "Biti's", logo: "assets/companies/bitis.svg", color: "#e2cfae",
-    blurb: "Vietnam's leading footwear brand with nationwide retail presence.",
+    blurb: "Vietnam's leading footwear brand with a nationwide retail presence across physical stores and e-commerce.",
     from: [2018, 11], to: [2020, 4], place: "On-site · Ho Chi Minh City",
     roles: [{
       title: "Back-end Developer", meta: "Individual Contributor · team of 5–6", from: [2018, 11], to: [2020, 4],
       points: [
-        "Designed database relationships and implemented RESTful APIs for the loyalty system",
-        "Implemented background jobs and long-running tasks",
-        "Integrated third-party services",
-        "Configured servers and load balancing for a scalable system",
+        "Designed relational database schemas and RESTful APIs using Express.js, Strapi and MySQL to power Biti's customer loyalty platform across in-store and online channels",
+        "Built authentication flows (SMS verification and social login), purchase point tracking, coupon management and holiday campaign mechanics including the Lucky Spin Wheel",
+        "Implemented asynchronous background jobs, third-party service integrations and automated data migration pipelines for legacy customer and receipt records",
+        "Configured Nginx reverse proxying and PM2 process load balancing for production deployments to maintain stability during high-traffic promotional campaigns",
       ],
-      stack: ["Strapi", "ExpressJS", "MySQL", "MongoDB", "ReactJS", "React Native", "PM2"],
+      stack: ["Strapi", "ExpressJS", "MySQL", "React", "React Native", "Nginx", "PM2"],
     }],
   },
 ];
 
-export const work = [
+type WorkItem = {
+  id: string; name: string; company: string; role: string; team: string;
+  period?: string; color: string; hook: string; hookSub: string; url?: string;
+  logo: string; logoBleed?: boolean; // logoBleed: full-bleed app icon, shown edge to edge
+  summary: string; features: string[]; stack: string[];
+};
+
+export const work: WorkItem[] = [
   {
-    id: "hrm", name: "Internal HRM System", company: "Groove Technology", role: "Technical Lead", team: "5–6 members",
-    period: "Sep 2023 – May 2025", color: "#b7cbab", hook: "0 → 1", hookSub: "built from scratch as tech lead",
-    url: "https://ghomehr.groovetechnology.com/",
-    summary: "An internal system that streamlined the company's HR operations — employee profiles, leave management, recognition points, a policy Q&A chatbot and performance tracking. It replaced manual processes with a single source of truth for HR data.",
-    features: ["Employee profile management", "Onboarding, promotion and offboarding flows", "Leave request and recognition management", "Role-based access control", "Policy Q&A chatbot built on the OpenAI SDK", "Email templates, notifications and approval flows", "Encryption for sensitive data fields", "Background jobs on self-hosted Trigger.dev", "Company announcements"],
-    stack: ["KeystoneJS", "NestJS", "GraphQL", "PostgreSQL", "TailwindCSS", "Docker", "Trigger.dev", "OpenAI SDK"],
+    id: "viact", name: "Vision AI Platform", company: "viAct", role: "Senior Full Stack Developer", team: "6–8 members",
+    period: "Nov 2025 – Nov 2026", color: "#9fd0d8", hook: "Vision AI", hookSub: "scenario-based safety monitoring",
+    url: "https://www.viact.ai/", logo: "assets/projects/viact.jpg",
+    summary: "A computer-vision video analytics platform for workplace safety and EHS compliance. It turns existing CCTV feeds into scenario-based AI monitoring with real-time alerts for construction, manufacturing and industrial sites. I built full-stack features across the platform with the product and AI teams.",
+    features: ["Scenario-based AI monitoring built with the product and AI teams", "Real-time safety alerts from CCTV video analytics", "Video and messaging workflows over RTSP, MQTT and RabbitMQ", "AI chatbots on locally hosted models with Ollama and vLLM", "MCP integrations for AI tooling", "End-to-end payment workflows with Stripe"],
+    stack: ["NestJS", "TypeScript", "React", "MongoDB", "PostgreSQL", "MySQL", "Prisma", "RabbitMQ", "MQTT", "RTSP", "MCP", "Ollama", "vLLM", "Stripe", "AWS", "Docker"],
   },
   {
-    id: "marketbase", name: "MarketBase+", company: "Groove Technology", role: "Senior Full-Stack Developer", team: "6 members",
-    period: "Sep 2023 – May 2025", color: "#ecc46c", hook: "B2B SaaS", hookSub: "sales data, right on LinkedIn",
-    url: "https://www.marketbaseplus.com/",
+    id: "hrm", name: "Internal HRM System", company: "Groove Technology", role: "Technical Lead", team: "4–6 members",
+    color: "#b7cbab", hook: "0 → 1", hookSub: "built from scratch as tech lead",
+    url: "https://ghomehr.groovetechnology.com/", logo: "assets/projects/ghome-hr.png",
+    summary: "An internal system that streamlined the company's HR operations — employee profiles, leave management, recognition points, a policy Q&A chatbot and performance tracking. It replaced manual processes with a single source of truth for HR data.",
+    features: ["NestJS GraphQL microservices with Apollo Federation", "Employee profile management", "Onboarding, promotion and offboarding flows", "Leave request and recognition management", "Role-based access control", "Policy Q&A chatbot with a custom RAG pipeline on OpenAI + pgvector", "Email templates, notifications and approval flows", "Background jobs and notifications on BullMQ + Redis", "Encryption for sensitive data fields", "Company announcements"],
+    stack: ["NestJS", "GraphQL", "Apollo Federation", "PostgreSQL", "pgvector", "BullMQ", "Redis", "OpenAI SDK", "RAG", "AWS", "GitHub Actions"],
+  },
+  {
+    id: "marketbase", name: "MarketBase+", company: "Groove Technology", role: "Senior Full Stack Developer", team: "6 members",
+    color: "#ecc46c", hook: "B2B SaaS", hookSub: "sales data, right on LinkedIn",
+    url: "https://www.marketbaseplus.com/", logo: "assets/projects/marketbase.svg",
     summary: "An Australian-owned B2B SaaS platform for sales teams, combining a Chrome extension that overlays contact data on LinkedIn with a web app for managing and exporting B2B data — DMU discovery, technographics and CRM export.",
-    features: ["Chrome extension overlaying contact info on LinkedIn profiles", "One-click data export to CRMs like Salesforce", "Decision-making unit mapping for complex account prospecting", "Technographic insights into each company's tech stack"],
-    stack: ["KeystoneJS", "Prisma", "ElasticSearch", "ReactJS", "TailwindCSS", "Docker"],
+    features: ["Chrome extension overlaying contact info on LinkedIn profiles", "One-click data export to CRMs like Salesforce", "Decision-making unit mapping for complex account prospecting", "Technographic insights into each company's tech stack", "Contact data backed by a data-accuracy guarantee"],
+    stack: ["KeystoneJS", "GraphQL", "Prisma", "Elasticsearch", "React", "Docker", "AWS"],
+  },
+  {
+    id: "moorr", name: "Moorr", company: "Groove Technology", role: "Front-end Developer", team: "1-year engagement",
+    color: "#a8bfd6", hook: "Fintech", hookSub: "personal finance & property investment",
+    url: "https://apps.apple.com/au/app/moorr-money-property-invest/id1601360465", logo: "assets/projects/moorr.png", logoBleed: true,
+    summary: "An Australian all-in-one app by Integrated Pathways for personal finance, wealth tracking and property investment, on mobile and web. I contributed to its development, coordinating mobile feature development and front-end–back-end integration with an Australia-based backend engineering team.",
+    features: ["Financial snapshot and goal setting on a central timeline (MyGoals)", "Property investment management and market research (MyPROPERTY, MyRESEARCH)", "Budgeting, spend tracking and bill reminders (MoneySMARTS)", "Wealth tracking with historical charts (WealthTRACKER)", "Transaction tracking and categorisation", "Feature development coordinated with an Australia-based backend team"],
+    stack: [],
   },
   {
     id: "insurance", name: "Insurance Product", company: "Gigacover", role: "Front-end Developer", team: "8–10 members",
-    period: "Nov 2020 – Dec 2021", color: "#9cbfb7", hook: "B2B2C", hookSub: "insurance microsites across SEA",
-    url: "https://gigacover.com/",
+    period: "Oct 2020 – Dec 2021", color: "#9cbfb7", hook: "B2B2C", hookSub: "insurance microsites across SEA",
+    url: "https://gigacover.com/", logo: "assets/projects/gigacover.png",
     summary: "An embedded B2B2C insurance platform for the gig economy, freelancers and platform workers across Southeast Asia. Businesses launch digital insurance microsites — underwriting, KYC, policy issuance and fulfillment — on web and mobile.",
     features: ["Client-launchable insurance microsites", "Products tailored to companies' employees and gig workers"],
-    stack: ["ReactJS", "Bootstrap", "React Native", "Redux", "TypeScript"],
+    stack: ["React", "React Native", "Redux", "TypeScript"],
   },
   {
     id: "bitis-loyalty", name: "Biti's Loyalty", company: "Biti's", role: "Back-end Developer", team: "5 members",
     period: "Nov 2018 – Apr 2020", color: "#dc8a62", hook: "Loyalty", hookSub: "for Vietnam's leading footwear brand",
-    url: "http://bitis.com.vn/pages/bitis-loyalty",
-    summary: "A loyalty mobile app for Vietnam's leading footwear brand. Customers tracked purchases, earned points and redeemed rewards during holiday campaigns, in-store and online. The back-end covered RESTful APIs, database design, background jobs and third-party integrations.",
-    features: ["Authentication via SMS and social login", "Coupon management", "User and receipt migration from the core system", "Lucky Spin Wheel promotion campaign"],
-    stack: ["Strapi", "ExpressJS", "MySQL", "ReactJS", "Nginx", "BullMQ"],
+    url: "http://bitis.com.vn/pages/bitis-loyalty", logo: "assets/companies/bitis.svg",
+    summary: "A customer loyalty platform for Vietnam's leading footwear brand. Customers tracked purchases, earned points and redeemed rewards during holiday campaigns, in-store and online. The back-end covered REST APIs, database design, background jobs and third-party integrations.",
+    features: ["Authentication via SMS and social login", "Coupon management", "Customer and receipt migration from the core system", "Lucky Spin Wheel promotion campaign", "Nginx + PM2 load balancing for deployment"],
+    stack: ["Strapi", "ExpressJS", "MySQL", "React", "React Native", "Nginx", "PM2"],
   },
 ];
 
@@ -295,17 +306,30 @@ export const lab = [
 ];
 
 export const skills = [
-  { group: "Back-end", items: ["KeystoneJS", "Node.js", "NestJS", "TypeScript", "Python", "GraphQL", "REST APIs"] },
-  { group: "Front-end", items: ["ReactJS", "Next.js", "TailwindCSS", "Shadcn UI"] },
-  { group: "Database", items: ["PostgreSQL", "MongoDB"] },
-  { group: "Infra & tooling", items: ["Docker", "AWS", "RabbitMQ", "MCP Tools", "Claude Code"] },
+  { group: "Languages", items: ["JavaScript", "TypeScript", "Python"] },
+  { group: "Back-end", items: ["NestJS", "ExpressJS", "KeystoneJS", "Django", "GraphQL"] },
+  { group: "Front-end", items: ["React", "Next.js", "React Native", "Tailwind CSS", "Zustand"] },
+  { group: "Data & search", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch"] },
+  { group: "Architecture & messaging", items: ["Microservices", "BullMQ", "RabbitMQ", "MQTT", "Redis Streams"] },
+  { group: "Cloud & DevOps", items: ["AWS", "Docker", "GitHub Actions", "Nginx"] },
+  { group: "AI & agents", items: ["Agno", "Vercel AI SDK", "RAG", "MCP", "Ollama", "vLLM"] },
 ];
-export const core = ["Node.js", "TypeScript", "ReactJS", "PostgreSQL", "AWS", "Docker"];
+export const core = ["TypeScript", "NestJS", "React", "GraphQL", "PostgreSQL", "AWS"];
 
-// Core stack bars: how many of the 5 companies used it (derived from the stacks above).
-export const coreUsage = [
-  { name: "React / React Native", match: ["React", "ReactJS", "React Native"], color: "#2c5541" },
-  { name: "Node.js (Express, Nest, Keystone)", match: ["Node.js", "ExpressJS", "NestJS", "KeystoneJS", "Strapi"], color: "#c0502a" },
-  { name: "PostgreSQL", match: ["PostgreSQL"], color: "#e3ad45" },
-  { name: "AWS · Docker", match: ["AWS", "Docker"], color: "#9cbfb7" },
+// Stack usage per company (derived from the role stacks above). `core` rows also feed the Overview bars.
+export const stackUsage = [
+  { name: "TypeScript", match: ["TypeScript"], color: "#5b7c99" },
+  { name: "React / React Native", match: ["React", "React Native"], color: "#2c5541", core: true },
+  { name: "Redux/Zustand", match: ["Redux"], color: "#8c5a7a" },
+  { name: "Node.js (Express, Nest, Keystone, Strapi)", match: ["Node.js", "ExpressJS", "NestJS", "KeystoneJS", "Strapi"], color: "#c0502a", core: true },
+  { name: "GraphQL · Apollo Federation", match: ["GraphQL", "Apollo Federation"], color: "#b4467a" },
+  { name: "PostgreSQL / MySQL / MongoDB · Prisma ORM", match: ["PostgreSQL", "MySQL", "MongoDB", "Prisma"], color: "#e3ad45", core: true },
+  { name: "Elasticsearch", match: ["Elasticsearch"], color: "#7a8f5a" },
+  { name: "Redis · BullMQ", match: ["Redis", "BullMQ"], color: "#2f8f9d" },
+  { name: "RabbitMQ · MQTT", match: ["RabbitMQ", "MQTT"], color: "#dc8a62" },
+  { name: "AI / LLM (OpenAI, RAG, Ollama, vLLM, MCP)", match: ["OpenAI SDK", "RAG", "pgvector", "Ollama", "vLLM", "MCP"], color: "#6b5a9c" },
+  { name: "Stripe payments", match: ["Stripe"], color: "#7c6fd6" },
+  { name: "AWS · Docker", match: ["AWS", "Docker"], color: "#9cbfb7", core: true },
+  { name: "GitHub Actions CI/CD", match: ["GitHub Actions"], color: "#3f6f6a" },
+  { name: "Nginx · PM2", match: ["Nginx", "PM2"], color: "#a3b07a" },
 ];

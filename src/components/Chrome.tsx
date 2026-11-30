@@ -100,7 +100,7 @@ export function MenuBar({ zoom, desktop, onToggleZoom }: { zoom: boolean; deskto
         <button type="button" className="menu-search" onClick={openPalette} aria-label="Search portfolio" aria-keyshortcuts="Meta+K Control+K">
           <Icon name="search" /><span>Search</span><kbd>⌘K</kbd>
         </button>
-        <span className="menu-location">GMT+7 · Ho Chi Minh City</span>
+        <span className="menu-status"><span className="dot-live" aria-hidden="true" />Open to work</span>
         <time dateTime={now.toISOString()}>
           {now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Ho_Chi_Minh" })}&nbsp;&nbsp;
           {now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh" })}
