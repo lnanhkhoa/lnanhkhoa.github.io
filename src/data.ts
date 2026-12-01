@@ -40,14 +40,14 @@ export const companies = [
     roles: [{
       title: "Senior Full Stack Developer", meta: "Senior IC · team of 6–8", from: [2025, 11], to: [2026, 11],
       points: [
-        "Developed full-stack features end-to-end — from NestJS backend APIs to React front-end interfaces — for viAct's AI-powered video analytics platform, partnering closely with product and AI teams on scenario-based safety monitoring",
+        "Developed full-stack features end-to-end — from NestJS and Golang backend services to React front-end interfaces — for viAct's AI-powered video analytics platform, partnering closely with product and AI teams on scenario-based safety monitoring",
         "Built and maintained real-time video streaming and asynchronous messaging workflows using RTSP, MQTT and RabbitMQ to convert existing CCTV feeds into actionable safety alerts",
         "Engineered AI chatbot interfaces and MCP (Model Context Protocol) integrations for AI tooling, enabling operators to query safety events and platform workflows in natural language",
         "Integrated locally hosted open-weight LLMs with Ollama and vLLM to support private, on-premise and low-latency AI inference pipelines",
         "Implemented end-to-end subscription and payment workflows with Stripe, covering checkout flows, billing states and webhook synchronization",
         "Contributed to architecture reviews, code reviews and testing practices across a 6–8 engineer team to keep core platform releases reliable",
       ],
-      stack: ["NestJS", "TypeScript", "React", "MongoDB", "PostgreSQL", "MySQL", "Prisma", "RabbitMQ", "MQTT", "RTSP", "MCP", "Ollama", "vLLM", "Stripe", "AWS", "Docker"],
+      stack: ["NestJS", "Golang", "TypeScript", "React", "MongoDB", "PostgreSQL", "MySQL", "Prisma", "RabbitMQ", "MQTT", "RTSP", "MCP", "Ollama", "vLLM", "Stripe", "AWS", "Docker"],
     }],
   },
   {
@@ -123,7 +123,7 @@ export const work: WorkItem[] = [
     url: "https://www.viact.ai/", logo: "assets/projects/viact.jpg",
     summary: "A computer-vision video analytics platform for workplace safety and EHS compliance. It turns existing CCTV feeds into scenario-based AI monitoring with real-time alerts for construction, manufacturing and industrial sites. I built full-stack features across the platform with the product and AI teams.",
     features: ["Scenario-based AI monitoring built with the product and AI teams", "Real-time safety alerts from CCTV video analytics", "Video and messaging workflows over RTSP, MQTT and RabbitMQ", "AI chatbots on locally hosted models with Ollama and vLLM", "MCP integrations for AI tooling", "End-to-end payment workflows with Stripe"],
-    stack: ["NestJS", "TypeScript", "React", "MongoDB", "PostgreSQL", "MySQL", "Prisma", "RabbitMQ", "MQTT", "RTSP", "MCP", "Ollama", "vLLM", "Stripe", "AWS", "Docker"],
+    stack: ["NestJS", "Golang", "TypeScript", "React", "MongoDB", "PostgreSQL", "MySQL", "Prisma", "RabbitMQ", "MQTT", "RTSP", "MCP", "Ollama", "vLLM", "Stripe", "AWS", "Docker"],
   },
   {
     id: "hrm", name: "Internal HRM System", company: "Groove Technology", role: "Technical Lead", team: "4–6 members",
@@ -306,7 +306,7 @@ export const lab = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["JavaScript", "TypeScript", "Python"] },
+  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "Golang"] },
   { group: "Back-end", items: ["NestJS", "ExpressJS", "KeystoneJS", "Django", "GraphQL"] },
   { group: "Front-end", items: ["React", "Next.js", "React Native", "Tailwind CSS", "Zustand"] },
   { group: "Data & search", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch"] },
@@ -322,6 +322,7 @@ export const stackUsage = [
   { name: "React / React Native", match: ["React", "React Native"], color: "#2c5541", core: true },
   { name: "Redux/Zustand", match: ["Redux"], color: "#8c5a7a" },
   { name: "Node.js (Express, Nest, Keystone, Strapi)", match: ["Node.js", "ExpressJS", "NestJS", "KeystoneJS", "Strapi"], color: "#c0502a", core: true },
+  { name: "Golang", match: ["Golang"], color: "#4a9fb5" },
   { name: "GraphQL · Apollo Federation", match: ["GraphQL", "Apollo Federation"], color: "#b4467a" },
   { name: "PostgreSQL / MySQL / MongoDB · Prisma ORM", match: ["PostgreSQL", "MySQL", "MongoDB", "Prisma"], color: "#e3ad45", core: true },
   { name: "Elasticsearch", match: ["Elasticsearch"], color: "#7a8f5a" },
