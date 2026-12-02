@@ -458,7 +458,7 @@ body.is-zoom .window { width: 100%; height: 100%; }
   .m-head b { font-family: var(--serif); font-size: 17px; color: var(--green); display: block; line-height: 1.2; }
   .m-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
   .m-head a, .m-head .m-theme { width: var(--control-h); height: var(--control-h); border-radius: 12px; background: var(--card); display: grid; place-items: center; border: 1px solid var(--line); color: var(--green); flex: none; }
-  .m-head .m-theme { margin-left: auto; }
+  .m-head a { margin-left: auto; }
   .m-head :is(a, .m-theme) svg { width: 18px; height: 18px; }
   /* the room renders above a dedicated control strip, so the controls never cover the desk */
   .m-dio { position: relative; height: 336px; border-radius: 22px; overflow: hidden; background: var(--wall-bg); }

@@ -59,8 +59,8 @@ export default function Overview({ mobile }: { mobile: boolean }) {
           <div className="m-head">
             <div className="ava"><img src="assets/avatar.jpg" alt="" /></div>
             <div><b>{profile.name}</b><span>{profile.short}</span></div>
-            <ThemeToggle className="m-theme" />
             <a href={profile.links.resume} {...ext} aria-label="Resume"><Icon name="file" /></a>
+            <ThemeToggle className="m-theme" />
           </div>
           <DioramaStage mode="card" interactive insetLeft={0} />
         </>

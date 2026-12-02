@@ -111,7 +111,6 @@ export function MenuBar({ zoom, desktop, onToggleZoom }: { zoom: boolean; deskto
         ))}
       </nav>
       <div className="r">
-        <ThemeToggle className="menu-search menu-theme" />
         <button type="button" className="menu-search" onClick={openPalette} aria-label="Search portfolio" aria-keyshortcuts="Meta+K Control+K">
           <Icon name="search" /><span>Search</span><kbd>⌘K</kbd>
         </button>
@@ -120,6 +119,7 @@ export function MenuBar({ zoom, desktop, onToggleZoom }: { zoom: boolean; deskto
           {now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Ho_Chi_Minh" })}&nbsp;&nbsp;
           {now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh" })}
         </time>
+        <ThemeToggle className="menu-search menu-theme" />
       </div>
     </header>
   );
