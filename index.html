@@ -6,12 +6,25 @@
 <title>Khoa Le — Senior Full Stack Engineer</title>
 <meta name="description" content="Khoa Le — Senior Full Stack Engineer. TypeScript, Node.js, NestJS, React and GraphQL — microservices, asynchronous processing, AI features and AWS deployments. Based in Ho Chi Minh City, Vietnam." />
 <meta name="theme-color" content="#f5eee1" />
+<script>
+  /* Set the theme before first paint (mirrors src/lib/theme.ts): saved choice, else dark 18:00–06:00 HCMC time. */
+  (function () {
+    var t;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      var h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date()));
+      t = h >= 18 || h < 6 ? "dark" : "light";
+    }
+    document.documentElement.dataset.theme = t;
+    document.documentElement.style.colorScheme = t;
+  })();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231f3d2f'/%3E%3Cpath d='M6 18C6 11 10.5 7 18 6c0 7-4 12-11 12Z' fill='%23e3ad45'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./static/index-gd_LeQqx.js"></script>
-  <link rel="stylesheet" crossorigin href="./static/index-KuxVg_BO.css">
+  <script type="module" crossorigin src="./static/index-C0ida2zr.js"></script>
+  <link rel="stylesheet" crossorigin href="./static/index-DMGVjd19.css">
 </head>
 <body class="is-window">
   <div id="root"></div>
