@@ -5,6 +5,7 @@ import { NOW, fmt, greeting, usedAt, ym } from "../lib/format";
 import { Icon, type IconName } from "../lib/icons";
 import { ext } from "../lib/sections";
 import DioramaStage from "../components/DioramaStage";
+import { ThemeToggle } from "../components/Chrome";
 import { Head } from "./shared";
 
 function Gantt() {
@@ -58,6 +59,7 @@ export default function Overview({ mobile }: { mobile: boolean }) {
           <div className="m-head">
             <div className="ava"><img src="assets/avatar.jpg" alt="" /></div>
             <div><b>{profile.name}</b><span>{profile.short}</span></div>
+            <ThemeToggle className="m-theme" />
             <a href={profile.links.resume} {...ext} aria-label="Resume"><Icon name="file" /></a>
           </div>
           <DioramaStage mode="card" interactive insetLeft={0} />

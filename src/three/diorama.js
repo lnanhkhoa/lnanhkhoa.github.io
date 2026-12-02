@@ -28,7 +28,8 @@ const PRESETS = {
 };
 function resolveTod(t) {
   if (t && t !== 'auto' && PRESETS[t]) return t;
-  const h = new Date().getHours();
+  // 'auto' follows Ho Chi Minh City time, like the site's auto theme
+  const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date()));
   if (h >= 5 && h < 8) return 'dawn';
   if (h >= 8 && h < 17) return 'day';
   if (h >= 17 && h < 20) return 'dusk';

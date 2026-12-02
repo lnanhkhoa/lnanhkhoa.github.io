@@ -4,9 +4,23 @@ import { profile } from "../data";
 import { SECTIONS, TABS, ext } from "../lib/sections";
 import { GitHubIcon, Icon, LinkedInIcon } from "../lib/icons";
 import { useClock } from "../lib/hooks";
+import { NEXT_PREF, setThemePref, useTheme } from "../lib/theme";
 import { useOpenPalette } from "./Palette";
 
 const navClass = ({ isActive }: { isActive: boolean }) => (isActive ? "on" : "");
+
+const PREF_LABEL = { auto: "Auto (HCMC time)", light: "Light", dark: "Dark" } as const;
+
+/** Cycles Auto → Light → Dark. Auto follows the clock in Ho Chi Minh City. */
+export function ThemeToggle({ className }: { className: string }) {
+  const { pref, theme } = useTheme();
+  const label = `Theme: ${PREF_LABEL[pref]}${pref === "auto" ? `, ${theme} now` : ""}. Switch to ${PREF_LABEL[NEXT_PREF[pref]]}`;
+  return (
+    <button type="button" className={className} onClick={() => setThemePref(NEXT_PREF[pref])} aria-label={label} title={label}>
+      <Icon name={pref === "auto" ? "contrast" : pref === "dark" ? "moon" : "sun"} />
+    </button>
+  );
+}
 
 export function MenuBar({ zoom, desktop, onToggleZoom }: { zoom: boolean; desktop: boolean; onToggleZoom: () => void }) {
   const now = useClock();
@@ -62,7 +76,7 @@ export function MenuBar({ zoom, desktop, onToggleZoom }: { zoom: boolean; deskto
   return (
     <header className="menubar" ref={barRef}>
       <nav className="l" aria-label="Portfolio menu">
-        <svg className="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15Z" fill="#1f3d2f" /><path d="M6 18 15 9" stroke="#e3ad45" strokeWidth="1.8" strokeLinecap="round" /></svg>
+        <svg className="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15Z" style={{ fill: "var(--green)" }} /><path d="M6 18 15 9" stroke="#e3ad45" strokeWidth="1.8" strokeLinecap="round" /></svg>
         {menus.map((menu) => (
           <div className="system-menu" id={`system-menu-${menu.id}`} key={menu.id}>
             <button type="button" id={`menu-trigger-${menu.id}`} className={`menu-trigger${menu.id === "khoaos" ? " brand" : ""}`}
@@ -97,6 +111,7 @@ export function MenuBar({ zoom, desktop, onToggleZoom }: { zoom: boolean; deskto
         ))}
       </nav>
       <div className="r">
+        <ThemeToggle className="menu-search menu-theme" />
         <button type="button" className="menu-search" onClick={openPalette} aria-label="Search portfolio" aria-keyshortcuts="Meta+K Control+K">
           <Icon name="search" /><span>Search</span><kbd>⌘K</kbd>
         </button>
@@ -115,7 +130,7 @@ export function Sidebar() {
   return (
     <aside className="side">
       <Link className="me" to={desktop ? "/overview" : "/desktop"} aria-label={desktop ? `${profile.name} — back to portfolio` : `${profile.name} — view 3D diorama`} title={desktop ? "Back to portfolio" : "View 3D diorama"}>
-        <span className="ava"><img src="assets/avatar.jpg" alt="" /></span>
+        <span className="ava"><img src="assets/avatar-khoa.webp" alt="" /></span>
         <span className="me-copy"><b>{profile.name}</b><span>{profile.short}</span></span>
       </Link>
       <nav className="nav" aria-label="Sections">

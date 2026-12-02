@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { DioramaAnchor, DioramaController, DioramaId } from "../three/diorama";
+import type { DioramaAnchor, DioramaController, DioramaId, TimeOfDay } from "../three/diorama";
+import { useTheme } from "../lib/theme";
 import { OBJECTS } from "../lib/sections";
 import { Icon } from "../lib/icons";
 
@@ -23,9 +24,12 @@ export default function DioramaStage({ mode, interactive, insetLeft }: Props) {
   const [hot, setHot] = useState<DioramaId | null>(null);
   const navigate = useNavigate();
   const navRef = useRef(navigate);
+  // the room follows the theme: explicit Light/Dark pin day/night, Auto follows the HCMC clock
+  const { pref, theme } = useTheme();
+  const timeOfDay: TimeOfDay = pref === "auto" ? "auto" : pref === "dark" ? "night" : "day";
+  const initial = useRef({ interactive, insetLeft, timeOfDay });
+  initial.current = { interactive, insetLeft, timeOfDay };
   navRef.current = navigate;
-  const initial = useRef({ interactive, insetLeft });
-  initial.current = { interactive, insetLeft };
 
   const place = (anchors: DioramaAnchor[]) => {
     for (const a of anchors) {
@@ -43,7 +47,7 @@ export default function DioramaStage({ mode, interactive, insetLeft }: Props) {
       .then(({ createDiorama }) => createDiorama(host, {
         insetLeft: initial.current.insetLeft,
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
-        timeOfDay: "auto",
+        timeOfDay: initial.current.timeOfDay,
         onSelect: (id) => navRef.current(`/${OBJECTS[id].go}`),
         onHover: setHot,
         onAnchors: place,
@@ -61,6 +65,7 @@ export default function DioramaStage({ mode, interactive, insetLeft }: Props) {
 
   useEffect(() => { ctl.current?.setInteractive(interactive); }, [interactive]);
   useEffect(() => { ctl.current?.setInsetLeft(insetLeft); }, [insetLeft]);
+  useEffect(() => { ctl.current?.setTimeOfDay(timeOfDay); }, [timeOfDay, theme]);
 
   // fallback: pin labels to the still image
   const imgRef = useRef<HTMLImageElement>(null);
