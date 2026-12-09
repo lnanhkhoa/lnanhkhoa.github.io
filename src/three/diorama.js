@@ -389,9 +389,9 @@ export async function createDiorama(host, opts = {}) {
       cu = (roomB.u0 + roomB.u1) / 2; cv = (roomB.v0 + roomB.v1) / 2; cx = inset + aw / 2; cy = top + avail / 2;
     } else {
       const ue = anchorB.u1 - anchorB.u0, ve = anchorB.v1 - anchorB.v0;
-      s = Math.min((W_ - 24) / ue, (H_ - 56) / ve);
+      s = Math.min((W_ - 24) / ue, (H_ - 70) / ve);
       cu = (anchorB.u0 + anchorB.u1) / 2; cv = (anchorB.v0 + anchorB.v1) / 2; cx = W_ / 2;
-      const top = 46 + (H_ - 56 - ve * s) / 2;
+      const top = 62 + (H_ - 70 - ve * s) / 2; // a 48px label hangs 12px above its anchor
       cy = top + (ve * s) / 2;
     }
     // Pivot on the platform's vertical axis at about desk height so rotation spins the room in place
@@ -435,7 +435,7 @@ export async function createDiorama(host, opts = {}) {
   const ax = new Float32Array(IDS.length), ay = new Float32Array(IDS.length), av = new Uint8Array(IDS.length);
   function emitAnchors() {
     // a label sits above its anchor: below minY it would run under the menu bar (or off the card), so it is hidden
-    const tight = W_ < 520, half = tight ? 24 : 80, minY = tight ? 42 : 92;
+    const tight = W_ < 520, half = tight ? 24 : 80, minY = tight ? 60 : 92;
     for (let i = 0; i < anchors.length; i++) {
       const id = anchors[i].id, g = G[id].unit, sc = g.scale.x;
       _pv.copy(ANCH[id]);
