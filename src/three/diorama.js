@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { IDS, clamp, ease, makeKit } from './dio/kit.js';
-import { buildRoom, WALL_H, WL, RC, XE } from './dio/scene.js';
+import { buildRoom, WALL_H, WL, PH, PR } from './dio/scene.js';
 import { buildHero, drawCode, CODE_CHARS } from './dio/hero.js';
 
 const col = (h) => new THREE.Color(h);
@@ -47,7 +47,9 @@ function mixPreset(a, b, u, out) {
 
 export async function createDiorama(host, opts = {}) {
   const o = { insetLeft: 0, reducedMotion: false, timeOfDay: 'auto', ...opts };
-  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  // The host is positioned by the page's CSS (.wall, .m-dio > .host). Its computed style is not read here:
+  // WebKit reports `static` for everything while a stylesheet is still loading, and forcing `relative`
+  // then would override the real rule and collapse the host for good.
 
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;touch-action:none;';
@@ -328,10 +330,9 @@ export async function createDiorama(host, opts = {}) {
   // CAMERA FIT + ANCHORS
   // =====================================================================
   let W_ = 1, H_ = 1, inset = Math.max(0, o.insetLeft || 0);
-  const P = 5.04; // outermost point of the platform's rounded corners, per axis
-  const WT = WL - RC * (1 - Math.SQRT1_2);
-  const roomPts = [new THREE.Vector3(P, -0.65, P), new THREE.Vector3(P, 0, -P), new THREE.Vector3(-P, 0, P), new THREE.Vector3(-WT, WALL_H + 0.2, -WT),
-    new THREE.Vector3(XE, WALL_H + 0.2, -WL), new THREE.Vector3(-WL, WALL_H + 0.2, XE)];
+  const P = PH - PR * (1 - Math.SQRT1_2); // outermost point of the plinth's rounded corners, per axis
+  const roomPts = [new THREE.Vector3(P, -0.65, P), new THREE.Vector3(P, 0, -P), new THREE.Vector3(-P, 0, P), new THREE.Vector3(-WL, WALL_H + 0.2, -WL),
+    new THREE.Vector3(WL, WALL_H + 0.2, -WL), new THREE.Vector3(-WL, WALL_H + 0.2, WL)];
   const bboxOf = (pts) => { let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; for (const p of pts) { const u = uOf(p), v = vOf(p); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); } return { u0, u1, v0, v1 }; };
   const roomB = bboxOf(roomPts);
   // label anchors (world space), just above each station

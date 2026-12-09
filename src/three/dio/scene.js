@@ -3,10 +3,12 @@ import * as THREE from 'three';
 import { C, css, hash, rr, boltPath, inkOn, txt, lines } from './kit.js';
 import { companies, lab } from '../../data';
 
-export const WL = 5.05;      // wall centre line: x = -WL and z = -WL
-export const RC = 1.3;       // radius of the rounded glass corner
+export const WL = 5.05;      // wall centre line: the walls stand on x = -WL and z = -WL and run from -WL to +WL
 export const WALL_H = 4.3;
-export const XE = 4.75;      // where each wall ends on the open sides
+const FH = 5.2;              // floor half-width: the wall line sits 0.15 inside the edge, sides and ends alike
+const RO = 0.25;             // floor corner radius: tight, so the corner posts stand on the slab
+export const PH = 5.55;      // plinth half-width
+export const PR = PH - FH + RO; // plinth corner radius, concentric with the floor's
 const SPINES = [C.navy, C.olive, C.rust, C.slate, C.ochre, C.forest, C.bone, C.navyL, C.walnutD];
 const BONE = css(C.bone);
 
@@ -18,12 +20,13 @@ export function buildRoom(k, root) {
   // PLATFORM: charcoal plinth, poured-concrete floor with slab joints
   // =====================================================================
   k.setTag('decor');
-  mesh(SLAB(11.1, 11.1, 1.75, 0.6, 0.08), M(C.plinth, { r: 0.82 }), root, 0, -0.05, 0, { cast: false });
-  mesh(SLAB(10.3, 10.3, 1.4, 0.12, 0.03), M(C.concrete, { r: 0.92 }), root, 0, 0, 0, { cast: false });
-  decal(root, 10.2, 10.2, (x, W, H) => {
-    rr(x, 6, 6, W - 12, H - 12, 134); x.clip();
+  // Square footprint with four identical corners: each wall runs its full side between corner posts,
+  // so from any side the shell is as wide as the platform and every corner reads as a right angle.
+  mesh(SLAB(PH * 2, PH * 2, PR, 0.6, 0.08), M(C.plinth, { r: 0.82 }), root, 0, -0.05, 0, { cast: false });
+  mesh(SLAB(FH * 2, FH * 2, RO, 0.12, 0.03), M(C.concrete, { r: 0.92 }), root, 0, 0, 0, { cast: false });
+  decal(root, FH * 2 - 0.1, FH * 2 - 0.1, (x, W, H) => {
     x.strokeStyle = 'rgba(60,58,54,0.13)'; x.lineWidth = 2.4;
-    for (const v of [W / 2 - 170, W / 2 + 170]) { x.beginPath(); x.moveTo(v, 0); x.lineTo(v, H); x.moveTo(0, v); x.lineTo(W, v); x.stroke(); }
+    for (const v of [W / 2 - 170, W / 2 + 170]) { x.beginPath(); x.moveTo(v, 6); x.lineTo(v, H - 6); x.moveTo(6, v); x.lineTo(W - 6, v); x.stroke(); }
   }, { flat: true, y: 0.002, ppu: 100 });
   {
     const m = new THREE.MeshBasicMaterial({ map: k.blobTex, color: 0x4a4d55, transparent: true, opacity: 0.3, depthWrite: false, toneMapped: false });
@@ -35,7 +38,7 @@ export function buildRoom(k, root) {
   }
 
   // =====================================================================
-  // GLASS WALLS: two clear panels joined by a rounded corner, matte steel rails and posts
+  // GLASS WALLS: two clear panels meeting at a square corner, matte steel rails and posts
   // =====================================================================
   {
     const gt = k.canvasTex(256, 256), x = gt.ctx;
@@ -53,15 +56,19 @@ export function buildRoom(k, root) {
     const gm = new THREE.MeshStandardMaterial({ map: gt.t, color: 0xffffff, transparent: true, roughness: 0.1, metalness: 0, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.4 });
     k.disposables.push(gm);
     out.glass = gm;
-    const gh = WALL_H - 0.12, gy = 0.12 + gh / 2, len = XE + WL - RC, mid = (XE - (WL - RC)) / 2;
-    const uvScale = (geo, s) => { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * s); return geo; };
-    const pg = uvScale(new THREE.PlaneGeometry(len, gh), len / 4.2);
-    const cg = uvScale(new THREE.CylinderGeometry(RC, RC, gh, 28, 1, true, Math.PI, Math.PI / 2), (RC * Math.PI) / 2 / 4.2);
-    k.disposables.push(pg, cg);
-    const add = (geo, px, pz, ry) => { const me = new THREE.Mesh(geo, gm); me.position.set(px, gy, pz); me.rotation.y = ry; me.renderOrder = 3; root.add(me); };
-    add(pg, mid, -WL, 0);
-    add(pg, -WL, mid, Math.PI / 2);
-    add(cg, -(WL - RC), -(WL - RC), 0);
+    const gh = WALL_H - 0.12, gy = 0.12 + gh / 2, len = WL * 2;
+    const pg = new THREE.PlaneGeometry(len, gh), uv = pg.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) * len) / 4.2);
+    k.disposables.push(pg);
+    // both panels face into the room; off pushes a panel outwards (the sky layers sit just behind the glass)
+    const panels = (m, off, order) => {
+      for (const [px, pz, ry] of [[0, -WL - off, 0], [-WL - off, 0, Math.PI / 2]]) {
+        const me = new THREE.Mesh(pg, m);
+        me.position.set(px, gy, pz); me.rotation.y = ry; me.renderOrder = order;
+        root.add(me);
+      }
+    };
+    panels(gm, 0, 3);
 
     // sky seen through the glass at dusk and night: it lives on panels hugging the walls, so it never
     // spills past the room onto the page around it
@@ -87,49 +94,30 @@ export function buildRoom(k, root) {
     out.sky = new THREE.MeshBasicMaterial({ map: skyT.t, ...skyOpt });
     out.stars = new THREE.MeshBasicMaterial({ map: starT.t, ...skyOpt });
     k.disposables.push(out.sky, out.stars);
-    // the corner cylinder's front faces point outwards; flip its winding so it faces the room like the planes
-    const cgIn = cg.clone(), ix = cgIn.index.array;
-    for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; }
-    k.disposables.push(cgIn);
-    const behind = (m, off, order) => {
-      const s = (RC + off) / RC;
-      for (const [geo, px, pz, ry, sc] of [[pg, mid, -WL - off, 0, 1], [pg, -WL - off, mid, Math.PI / 2, 1], [cgIn, -(WL - RC), -(WL - RC), 0, s]]) {
-        const me = new THREE.Mesh(geo, m);
-        me.position.set(px, gy, pz); me.rotation.y = ry; me.scale.set(sc, 1, sc); me.renderOrder = order;
-        root.add(me);
-      }
-    };
-    behind(out.sky, 0.03, -6);
-    behind(out.stars, 0.02, -5);
+    panels(out.sky, 0.03, -6);
+    panels(out.stars, 0.02, -5);
 
-    // rails follow the same footprint
-    const c = WL - RC;
-    const path = (y, off = 0) => {
-      const wl = WL - off, kap = (RC - off) * 0.5523, p = new THREE.CurvePath();
-      p.add(new THREE.LineCurve3(new THREE.Vector3(XE, y, -wl), new THREE.Vector3(-c, y, -wl)));
-      p.add(new THREE.CubicBezierCurve3(new THREE.Vector3(-c, y, -wl), new THREE.Vector3(-c - kap, y, -wl), new THREE.Vector3(-wl, y, -c - kap), new THREE.Vector3(-wl, y, -c)));
-      p.add(new THREE.LineCurve3(new THREE.Vector3(-wl, y, -c), new THREE.Vector3(-wl, y, XE)));
-      return p;
+    // rails: one straight run per wall, joined at the back corner (the rods' round ends make the elbow)
+    const run = (y, r, m, off = 0, opt) => {
+      const wl = WL - off;
+      rod(root, [WL, y, -wl], [-wl, y, -wl], r, m, opt);
+      rod(root, [-wl, y, -wl], [-wl, y, WL], r, m, opt);
     };
     const frame = M(C.steel, { r: 0.62 });
-    const rail = (y, r) => { const g2 = new THREE.TubeGeometry(path(y), 160, r, 12, false); k.disposables.push(g2); mesh(g2, frame, root); };
-    rail(WALL_H, 0.075);
-    rail(0.1, 0.1);
+    run(WALL_H, 0.075, frame);
+    run(0.1, 0.1, frame);
     const post = (px, pz, r) => rod(root, [px, 0.05, pz], [px, WALL_H, pz], r, frame);
-    post(XE, -WL, 0.095); post(-WL, XE, 0.095);
-    for (const v of [-c, 1.45]) { post(v, -WL, 0.05); post(-WL, v, 0.05); }
-    mesh(CYL(0.13, 0.13, 0.07, 20), frame, root, XE, WALL_H + 0.06, -WL);
-    mesh(CYL(0.13, 0.13, 0.07, 20), frame, root, -WL, WALL_H + 0.06, XE);
+    for (const [px, pz] of [[-WL, -WL], [WL, -WL], [-WL, WL]]) {
+      post(px, pz, 0.095);
+      mesh(CYL(0.13, 0.13, 0.07, 20), frame, root, px, WALL_H + 0.06, pz);
+    }
+    // two slim mullions split each wall into equal thirds
+    for (const v of [-WL / 3, WL / 3]) { post(v, -WL, 0.05); post(-WL, v, 0.05); }
 
     // linear LED: a slim matte-black aluminium channel tucked under the top rail with a warm-white
     // diffuser along its underside (architectural cove light instead of a bulb garland)
-    const ledTube = (y, off, r, mat) => {
-      const g2 = new THREE.TubeGeometry(path(y, off), 160, r, 10, false);
-      k.disposables.push(g2);
-      mesh(g2, mat, root, 0, 0, 0, { cast: false });
-    };
-    ledTube(WALL_H - 0.13, 0.1, 0.05, M(C.ink, { r: 0.55 }));
-    ledTube(WALL_H - 0.175, 0.13, 0.026, k.glowMat('bulb', { color: 0xfff0d6, emissive: 0xffc98a, r: 0.3, gain: 1.5 }));
+    run(WALL_H - 0.13, 0.05, M(C.ink, { r: 0.55 }), 0.1, { cast: false });
+    run(WALL_H - 0.175, 0.026, k.glowMat('bulb', { color: 0xfff0d6, emissive: 0xffc98a, r: 0.3, gain: 1.5 }), 0.13, { cast: false });
   }
 
   // =====================================================================
@@ -325,7 +313,7 @@ export function buildRoom(k, root) {
   }
 
   // =====================================================================
-  // ABOUT: leather reading chair in the rounded corner
+  // ABOUT: leather reading chair in the back corner
   // =====================================================================
   {
     k.setTag('about');
@@ -484,8 +472,8 @@ export function buildRoom(k, root) {
   };
   floatCard([-0.55, 2.0, 3.5], Math.PI / 4 + 0.28, ['DISCIPLINE', 'BUILDS FREEDOM'], 'bolt');
   floatCard([4.55, 2.05, -1.25], Math.PI / 4 - 0.3, ['IDEAS', 'CODE IMPACT'], 'rocket');
-  caption('Code. Create. Make a difference.', 4.9, -1.3, 5.553, 0);
-  caption('Small steps every day', 3.5, 5.553, -0.75, Math.PI / 2);
+  caption('Code. Create. Make a difference.', 4.9, -1.3, PH + 0.003, 0);
+  caption('Small steps every day', 3.5, PH + 0.003, -0.75, Math.PI / 2);
 
   return out;
 }
