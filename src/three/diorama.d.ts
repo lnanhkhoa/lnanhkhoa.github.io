@@ -7,6 +7,9 @@ export interface DioramaOptions {
   onHover?: (id: DioramaId | null) => void;
   onAnchors?: (anchors: DioramaAnchor[]) => void;
   insetLeft?: number;
+  /** Height (px) of page chrome over the top / bottom of the host that the framed room must stay clear of. */
+  insetTop?: number;
+  insetBottom?: number;
   reducedMotion?: boolean;
   timeOfDay?: TimeOfDay;
 }

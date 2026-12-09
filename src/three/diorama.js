@@ -46,7 +46,7 @@ function mixPreset(a, b, u, out) {
 }
 
 export async function createDiorama(host, opts = {}) {
-  const o = { insetLeft: 0, reducedMotion: false, timeOfDay: 'auto', ...opts };
+  const o = { insetLeft: 0, insetTop: 0, insetBottom: 0, reducedMotion: false, timeOfDay: 'auto', ...opts };
   // The host is positioned by the page's CSS (.wall, .m-dio > .host). Its computed style is not read here:
   // WebKit reports `static` for everything while a stylesheet is still loading, and forcing `relative`
   // then would override the real rule and collapse the host for good.
@@ -383,9 +383,10 @@ export async function createDiorama(host, opts = {}) {
     if (!tight) {
       const aw = Math.max(80, W_ - inset);
       const ue = roomB.u1 - roomB.u0, ve = roomB.v1 - roomB.v0;
-      // the room fills most of the free area; nudged down so the top labels clear the 30px menu bar
-      s = Math.min((0.93 * aw) / ue, (0.9 * H_) / ve);
-      cu = (roomB.u0 + roomB.u1) / 2; cv = (roomB.v0 + roomB.v1) / 2; cx = inset + aw / 2; cy = H_ / 2 + 14;
+      // the room fills the free area between the page chrome above (menu bar) and below (hint, view controls)
+      const top = o.insetTop + 12, avail = Math.max(80, H_ - top - o.insetBottom - 6);
+      s = Math.min((0.93 * aw) / ue, avail / ve);
+      cu = (roomB.u0 + roomB.u1) / 2; cv = (roomB.v0 + roomB.v1) / 2; cx = inset + aw / 2; cy = top + avail / 2;
     } else {
       const ue = anchorB.u1 - anchorB.u0, ve = anchorB.v1 - anchorB.v0;
       s = Math.min((W_ - 24) / ue, (H_ - 56) / ve);

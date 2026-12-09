@@ -8,6 +8,8 @@ import { Icon } from "../lib/icons";
 // still-image fallback (no WebGL): anchors in % of the image box
 const FALLBACK: Record<DioramaId, [number, number]> = { work: [50.7, 52.5], experience: [38, 27.9], skills: [60.6, 26.2], lab: [29.4, 36.6], about: [50, 19.9], contact: [72.7, 34.3] };
 const IDS = Object.keys(OBJECTS) as DioramaId[];
+// chrome drawn over the wallpaper: the 30px menu bar, and the hint + view controls stacked at the bottom
+const WALL_CHROME = { insetTop: 30, insetBottom: 120 };
 
 type Props = { mode: "wall" | "card"; interactive: boolean; insetLeft: number };
 
@@ -46,6 +48,7 @@ export default function DioramaStage({ mode, interactive, insetLeft }: Props) {
     import("../three/diorama")
       .then(({ createDiorama }) => createDiorama(host, {
         insetLeft: initial.current.insetLeft,
+        ...(mode === "wall" && WALL_CHROME),
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
         timeOfDay: initial.current.timeOfDay,
         onSelect: (id) => navRef.current(`/${OBJECTS[id].go}`),
