@@ -6,7 +6,7 @@ import { OBJECTS } from "../lib/sections";
 import { Icon } from "../lib/icons";
 
 // still-image fallback (no WebGL): anchors in % of the image box
-const FALLBACK: Record<DioramaId, [number, number]> = { work: [50.7, 52.5], experience: [38, 27.9], skills: [60.6, 26.2], lab: [29.4, 36.6], about: [50, 19.9], contact: [72.7, 34.3] };
+const FALLBACK: Record<DioramaId, [number, number]> = { work: [50.6, 46.6], experience: [39.5, 25.2], skills: [59.3, 23.7], lab: [32, 32.8], about: [50, 18.2], contact: [69.9, 30.8] };
 const IDS = Object.keys(OBJECTS) as DioramaId[];
 // chrome drawn over the wallpaper: the 30px menu bar, and the hint + view controls stacked at the bottom
 const WALL_CHROME = { insetTop: 30, insetBottom: 120 };
