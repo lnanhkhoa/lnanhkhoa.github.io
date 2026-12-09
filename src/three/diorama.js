@@ -174,6 +174,8 @@ export async function createDiorama(host, opts = {}) {
   const halo = mkSprite(haloT, 0xffffff); halo.scale.set(27, 21, 1); halo.renderOrder = -7;
   // the moon hangs just outside the back glass, above the whiteboard
   const moon = mkSprite(moonT, 0xffffff); moon.scale.set(0.9, 0.9, 1); moon.position.set(0.2, 3.34, -WL - 0.5); moon.renderOrder = -4;
+  // It shows only while the camera looks in through the back glass: side-on it would hang in mid-air beside the wall.
+  const moonSeen = () => moon.material.opacity > 0.01 && camera.position.z > 0.12 * CAM_BASE.length();
   const BACK = new THREE.Vector3(0, 1.4, 0);
 
   // particles: steam over the mugs, amber sparkles over the cat
@@ -228,7 +230,7 @@ export async function createDiorama(host, opts = {}) {
     halo.material.color.copy(P.haloC); halo.material.opacity = P.haloA; halo.visible = P.haloA > 0.01;
     room.sky.color.copy(P.skyC); room.sky.opacity = P.skyA; room.sky.visible = P.skyA > 0.01;
     room.stars.opacity = P.starA; room.stars.visible = P.starA > 0.01;
-    moon.material.opacity = P.starA; moon.visible = P.starA > 0.01 && camera.position.z > 0;
+    moon.material.opacity = P.starA; moon.visible = moonSeen();
     shadowDirty = true;
   }
   applyCur();
@@ -375,7 +377,7 @@ export async function createDiorama(host, opts = {}) {
   function placeBackdrop() {
     orbitOffset.subVectors(camera.position, controls.target).normalize();
     halo.position.copy(BACK).addScaledVector(orbitOffset, -45);
-    moon.visible = moon.material.opacity > 0.01 && orbitOffset.z > 0;
+    moon.visible = moonSeen();
   }
   function fit() {
     let s, cu, cv, cx, cy;
