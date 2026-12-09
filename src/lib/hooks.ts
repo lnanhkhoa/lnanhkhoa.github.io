@@ -14,8 +14,10 @@ export function useSideInset() {
   const [v, setV] = useState(read);
   useEffect(() => {
     const on = () => setV(read());
+    // WebKit resolves no styles while a stylesheet is still loading, so the first read can be 0: read again on load
+    addEventListener("load", on);
     addEventListener("resize", on);
-    return () => removeEventListener("resize", on);
+    return () => { removeEventListener("load", on); removeEventListener("resize", on); };
   }, []);
   return v;
 }
