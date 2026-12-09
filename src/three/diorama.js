@@ -434,7 +434,8 @@ export async function createDiorama(host, opts = {}) {
   const _pv = new THREE.Vector3();
   // approximate label boxes (CSS px) used to keep neighbouring labels apart; the DOM owns the real ones
   const LABEL_W = { work: 126, experience: 186, skills: 124, lab: 130, about: 136, contact: 132 }, LABEL_H = 52;
-  const ax = new Float32Array(IDS.length), ay = new Float32Array(IDS.length), av = new Uint8Array(IDS.length);
+  const ax = new Float32Array(IDS.length), ay = new Float32Array(IDS.length), av = new Uint8Array(IDS.length), ord = new Uint8Array(IDS.length);
+  const lowestFirst = (a, b) => ay[b] - ay[a];
   function emitAnchors() {
     // a label sits above its anchor: below minY it would run under the menu bar (or off the card), so it is hidden
     const tight = W_ < 520, half = tight ? 24 : 80, minY = tight ? 60 : 92;
@@ -447,15 +448,22 @@ export async function createDiorama(host, opts = {}) {
       // Labels are centred on the anchor: hide one before it slides under the sidebar or off-screen.
       av[i] = ax[i] > inset + half && ax[i] < W_ - half && ay[i] > minY && ay[i] < H_ - 4 ? 1 : 0;
     }
-    // two labels about to overlap: lift the upper one, or lower the other when there is no room above
-    for (let pass = 0; pass < 3; pass++) {
-      for (let i = 0; i < anchors.length; i++) for (let j = i + 1; j < anchors.length; j++) {
-        if (!av[i] || !av[j]) continue;
-        const w = tight ? 48 : (LABEL_W[anchors[i].id] + LABEL_W[anchors[j].id]) / 2 + 6, h = tight ? 48 : LABEL_H;
-        const dy = Math.abs(ay[i] - ay[j]);
-        if (Math.abs(ax[i] - ax[j]) >= w || dy >= h) continue;
-        const up = ay[i] <= ay[j] ? i : j, low = up === i ? j : i, push = h - dy;
-        if (ay[up] - push > minY) ay[up] -= push; else ay[low] += push;
+    // Keep neighbouring labels apart. Two one-way sweeps, so a label squeezed between two others cannot bounce:
+    // bottom-up, each label is lifted clear of those below it (never past the top limit); then top-down,
+    // whatever still collides is pushed below the label above it.
+    const n = anchors.length, h = tight ? 48 : LABEL_H;
+    for (let i = 0; i < n; i++) ord[i] = i;
+    ord.sort(lowestFirst);
+    for (let dir = -1; dir <= 1; dir += 2) {
+      for (let a = dir < 0 ? 1 : n - 2; a >= 0 && a < n; a -= dir) {
+        const i = ord[a];
+        if (!av[i]) continue;
+        for (let b = a + dir; b >= 0 && b < n; b += dir) {
+          const j = ord[b];
+          if (!av[j] || Math.abs(ax[i] - ax[j]) >= (tight ? 48 : (LABEL_W[anchors[i].id] + LABEL_W[anchors[j].id]) / 2 + 6)) continue;
+          if (dir < 0) { if (ay[j] - ay[i] < h) ay[i] = Math.max(minY, ay[j] - h); }
+          else if (ay[i] - ay[j] < h) ay[i] = ay[j] + h;
+        }
       }
     }
     let changed = !anchorsEmitted;
