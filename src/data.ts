@@ -51,7 +51,7 @@ export const companies = [
     }],
   },
   {
-    id: "groove", name: "Groove Technology", logo: "assets/companies/groove.svg", color: "#b7cbab",
+    id: "groove", name: "Groove Technology", logo: "assets/companies/groove.webp", color: "#b7cbab",
     blurb: "Vietnam-based software engineering company building enterprise web, mobile and SaaS products for overseas clients.",
     from: [2022, 1], to: [2025, 7], place: "Remote · Ho Chi Minh City",
     roles: [
@@ -78,7 +78,7 @@ export const companies = [
     ],
   },
   {
-    id: "gigacover", name: "Gigacover", logo: "assets/companies/gigacover.png", color: "#dc8a62",
+    id: "gigacover", name: "Gigacover", logo: "assets/companies/gigacover.webp", color: "#dc8a62",
     blurb: "Singapore-based insurtech startup providing embedded B2B2C insurance solutions for gig-economy and platform workers across Southeast Asia.",
     from: [2020, 10], to: [2021, 12], place: "On-site · Ho Chi Minh City",
     roles: [{
@@ -93,7 +93,7 @@ export const companies = [
     }],
   },
   {
-    id: "bitis", name: "Biti's", logo: "assets/companies/bitis.svg", color: "#e2cfae",
+    id: "bitis", name: "Biti's", logo: "assets/companies/bitis.webp", color: "#e2cfae",
     blurb: "Vietnam's leading footwear brand with a nationwide retail presence across physical stores and e-commerce.",
     from: [2018, 11], to: [2020, 4], place: "On-site · Ho Chi Minh City",
     roles: [{
@@ -120,7 +120,7 @@ export const work: WorkItem[] = [
   {
     id: "viact", name: "Vision AI Platform", company: "viAct", role: "Senior Full Stack Developer", team: "6–8 members",
     period: "Nov 2025 – Nov 2026", color: "#9fd0d8", hook: "Vision AI", hookSub: "scenario-based safety monitoring",
-    url: "https://www.viact.ai/", logo: "assets/projects/viact.jpg",
+    url: "https://www.viact.ai/", logo: "assets/projects/viact.webp",
     summary: "A computer-vision video analytics platform for workplace safety and EHS compliance. It turns existing CCTV feeds into scenario-based AI monitoring with real-time alerts for construction, manufacturing and industrial sites. I built full-stack features across the platform with the product and AI teams.",
     features: ["Scenario-based AI monitoring built with the product and AI teams", "Real-time safety alerts from CCTV video analytics", "Video and messaging workflows over RTSP, MQTT and RabbitMQ", "AI chatbots on locally hosted models with Ollama and vLLM", "MCP integrations for AI tooling", "End-to-end payment workflows with Stripe"],
     stack: ["NestJS", "Golang", "TypeScript", "React", "MongoDB", "PostgreSQL", "MySQL", "Prisma", "RabbitMQ", "MQTT", "RTSP", "MCP", "Ollama", "vLLM", "Stripe", "AWS", "Docker"],
@@ -128,7 +128,7 @@ export const work: WorkItem[] = [
   {
     id: "hrm", name: "Internal HRM System", company: "Groove Technology", role: "Technical Lead", team: "4–6 members",
     color: "#b7cbab", hook: "0 → 1", hookSub: "built from scratch as tech lead",
-    url: "https://ghomehr.groovetechnology.com/", logo: "assets/projects/ghome-hr.png",
+    url: "https://ghomehr.groovetechnology.com/", logo: "assets/projects/ghome-hr.webp",
     summary: "An internal system that streamlined the company's HR operations — employee profiles, leave management, recognition points, a policy Q&A chatbot and performance tracking. It replaced manual processes with a single source of truth for HR data.",
     features: ["NestJS GraphQL microservices with Apollo Federation", "Employee profile management", "Onboarding, promotion and offboarding flows", "Leave request and recognition management", "Role-based access control", "Policy Q&A chatbot with a custom RAG pipeline on OpenAI + pgvector", "Email templates, notifications and approval flows", "Background jobs and notifications on BullMQ + Redis", "Encryption for sensitive data fields", "Company announcements"],
     stack: ["NestJS", "GraphQL", "Apollo Federation", "PostgreSQL", "pgvector", "BullMQ", "Redis", "OpenAI SDK", "RAG", "AWS", "GitHub Actions"],
@@ -144,7 +144,7 @@ export const work: WorkItem[] = [
   {
     id: "moorr", name: "Moorr", company: "Groove Technology", role: "Front-end Developer", team: "1-year engagement",
     color: "#a8bfd6", hook: "Fintech", hookSub: "personal finance & property investment",
-    url: "https://apps.apple.com/au/app/moorr-money-property-invest/id1601360465", logo: "assets/projects/moorr.png", logoBleed: true,
+    url: "https://apps.apple.com/au/app/moorr-money-property-invest/id1601360465", logo: "assets/projects/moorr.webp", logoBleed: true,
     summary: "An Australian all-in-one app by Integrated Pathways for personal finance, wealth tracking and property investment, on mobile and web. I contributed to its development, coordinating mobile feature development and front-end–back-end integration with an Australia-based backend engineering team.",
     features: ["Financial snapshot and goal setting on a central timeline (MyGoals)", "Property investment management and market research (MyPROPERTY, MyRESEARCH)", "Budgeting, spend tracking and bill reminders (MoneySMARTS)", "Wealth tracking with historical charts (WealthTRACKER)", "Transaction tracking and categorisation", "Feature development coordinated with an Australia-based backend team"],
     stack: [],
@@ -152,7 +152,7 @@ export const work: WorkItem[] = [
   {
     id: "insurance", name: "Insurance Product", company: "Gigacover", role: "Front-end Developer", team: "8–10 members",
     period: "Oct 2020 – Dec 2021", color: "#9cbfb7", hook: "B2B2C", hookSub: "insurance microsites across SEA",
-    url: "https://gigacover.com/", logo: "assets/projects/gigacover.png",
+    url: "https://gigacover.com/", logo: "assets/projects/gigacover.webp",
     summary: "An embedded B2B2C insurance platform for the gig economy, freelancers and platform workers across Southeast Asia. Businesses launch digital insurance microsites — underwriting, KYC, policy issuance and fulfillment — on web and mobile.",
     features: ["Client-launchable insurance microsites", "Products tailored to companies' employees and gig workers"],
     stack: ["React", "React Native", "Redux", "TypeScript"],
@@ -160,7 +160,7 @@ export const work: WorkItem[] = [
   {
     id: "bitis-loyalty", name: "Biti's Loyalty", company: "Biti's", role: "Back-end Developer", team: "5 members",
     period: "Nov 2018 – Apr 2020", color: "#dc8a62", hook: "Loyalty", hookSub: "for Vietnam's leading footwear brand",
-    url: "http://bitis.com.vn/pages/bitis-loyalty", logo: "assets/companies/bitis.svg",
+    url: "http://bitis.com.vn/pages/bitis-loyalty", logo: "assets/companies/bitis.webp",
     summary: "A customer loyalty platform for Vietnam's leading footwear brand. Customers tracked purchases, earned points and redeemed rewards during holiday campaigns, in-store and online. The back-end covered REST APIs, database design, background jobs and third-party integrations.",
     features: ["Authentication via SMS and social login", "Coupon management", "Customer and receipt migration from the core system", "Lucky Spin Wheel promotion campaign", "Nginx + PM2 load balancing for deployment"],
     stack: ["Strapi", "ExpressJS", "MySQL", "React", "React Native", "Nginx", "PM2"],
